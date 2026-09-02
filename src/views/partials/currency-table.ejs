@@ -55,12 +55,12 @@
             <td data-label="ارز">
               <span class="currency-cell">
                 <% if (currency.flag_image) { %>
-                  <img class="flag flag--img" src="<%= currency.flag_image %>" alt="" width="28" height="20" loading="lazy">
+                  <img class="flag flag--img" src="<%= mountPath + currency.flag_image %>" alt="" width="28" height="20" loading="lazy">
                 <% } else { %>
                   <span class="flag" aria-hidden="true"><%= currency.flag_emoji || '💱' %></span>
                 <% } %>
                 <span class="currency-cell__text">
-                  <a href="/currencies/<%= currency.slug %>"><%= currency.name_fa %></a>
+                  <a href="<%= mountPath %>/currencies/<%= currency.slug %>"><%= currency.name_fa %></a>
                   <small><%= currency.country_fa || currency.name_en %></small>
                 </span>
               </span>
@@ -91,7 +91,7 @@
               </time>
             </td>
             <td data-label="تاریخچه">
-              <a class="btn btn--ghost btn--sm" href="/currencies/<%= currency.slug %>">
+              <a class="btn btn--ghost btn--sm" href="<%= mountPath %>/currencies/<%= currency.slug %>">
                 نمودار و تاریخچه
               </a>
             </td>

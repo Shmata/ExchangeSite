@@ -8,8 +8,8 @@
       <h1 class="hero__title"><%= settings.hero_title %></h1>
       <p class="hero__subtitle"><%= settings.hero_subtitle %></p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="/currencies">مشاهده جدول نرخ‌ها</a>
-        <a class="btn btn--outline" href="/calculator">ماشین حساب تبدیل ارز</a>
+        <a class="btn btn--primary" href="<%= mountPath %>/currencies">مشاهده جدول نرخ‌ها</a>
+        <a class="btn btn--outline" href="<%= mountPath %>/calculator">ماشین حساب تبدیل ارز</a>
       </div>
       <ul class="hero__stats">
         <li>
@@ -54,7 +54,7 @@
           </div>
           <footer class="rate-card__foot">
             <span class="unit">تومان</span>
-            <a class="link-arrow" href="/currencies/<%= currency.slug %>">نمودار</a>
+            <a class="link-arrow" href="<%= mountPath %>/currencies/<%= currency.slug %>">نمودار</a>
           </footer>
         </article>
       <% }); %>
@@ -84,7 +84,7 @@
         <h2 class="section__title">جدول نرخ اعلامی ارزها</h2>
         <p class="section__lead">نرخ خرید، فروش و حواله ارزهای پرکاربرد بر حسب تومان.</p>
       </div>
-      <a class="btn btn--ghost" href="/currencies">مشاهده صفحه کامل</a>
+      <a class="btn btn--ghost" href="<%= mountPath %>/currencies">مشاهده صفحه کامل</a>
     </div>
     <%- include('../partials/currency-table', { currencies }) %>
   </div>
@@ -98,7 +98,7 @@
         <h2 class="section__title">قیمت سکه‌های بازار ایران</h2>
         <p class="section__lead">قیمت خرید و فروش انواع سکه بر اساس نرخ اعلامی صرافی.</p>
       </div>
-      <a class="btn btn--ghost" href="/coins">همه سکه‌ها</a>
+      <a class="btn btn--ghost" href="<%= mountPath %>/coins">همه سکه‌ها</a>
     </div>
     <%- include('../partials/coin-grid', { coins }) %>
   </div>
@@ -155,7 +155,7 @@
           <span class="section__eyebrow">راهنما</span>
           <h2 class="section__title">پرسش‌های متداول</h2>
         </div>
-        <a class="btn btn--ghost" href="/faq">همه پرسش‌ها</a>
+        <a class="btn btn--ghost" href="<%= mountPath %>/faq">همه پرسش‌ها</a>
       </div>
       <div class="faq-list">
         <% faqs.forEach((faq) => { %>
@@ -176,8 +176,8 @@
       <p>کارشناسان صرافی میرداماد در ساعات کاری آماده پاسخگویی هستند.</p>
     </div>
     <div class="cta__actions">
-      <a class="btn btn--primary" href="/contact">اطلاعات تماس</a>
-      <a class="btn btn--outline-light" href="/guide">راهنمای خرید و فروش</a>
+      <a class="btn btn--primary" href="<%= mountPath %>/contact">اطلاعات تماس</a>
+      <a class="btn btn--outline-light" href="<%= mountPath %>/guide">راهنمای خرید و فروش</a>
     </div>
   </div>
 </section>

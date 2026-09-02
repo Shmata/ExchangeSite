@@ -64,9 +64,11 @@ node src/db/seed.js --purge   # فقط حذف داده نمونه (پیش از �
 
 | متغیر | پیش‌فرض | توضیح |
 | --- | --- | --- |
-| `NODE_ENV` | `development` | در production اجباری‌شدن کوکی امن |
-| `PORT` / `HOST` | `3000` / `127.0.0.1` | آدرس سرور |
-| `TRUST_PROXY` | `0` | اگر پشت nginx/traefik هستید `1` کنید |
+| `NODE_ENV` | `production` | اگر تنظیم نشود پیش‌فرض production است (fail-safe)؛ برای توسعه محلی حتماً `development` را در `.env` بگذارید |
+| `PORT` / `HOST` | `3000` / `0.0.0.0` | آدرس سرور (Passenger معمولاً خودش مدیریت می‌کند) |
+| `APP_URL` | — | آدرس عمومی سایت (بدون `/` انتهایی)؛ فقط برای نمایش لینک صحیح ورود در `create-admin` |
+| `BASE_PATH` | — | فقط اگر سایت زیر یک زیرپوشه اجرا می‌شود (نه ریشه دامنه/زیردامنه)، مثلاً `/Exchange` |
+| `TRUST_PROXY` | `0` | اگر پشت nginx/traefik/Passenger هستید `1` کنید |
 | `DATABASE_FILE` | `./data/mirdamad.sqlite` | مسیر پایگاه داده |
 | `SESSION_SECRET` | — | **در production اجباری**؛ رشته تصادفی بلند |
 | `SESSION_NAME` | `mirdamad.sid` | نام کوکی نشست |
@@ -235,16 +237,23 @@ Node ≥ ۲۰ ارائه کند. اگر این گزینه در cPanel وجود �
    | Node.js version | ۲۰ یا بالاتر |
    | Application mode | Production |
    | Application root | `apps/mirdamad` |
-   | Application URL | دامنه یا زیردامنه موردنظر |
+   | Application URL | دامنه یا زیردامنه موردنظر (یا یک زیرپوشه، مثلاً `example.com/Exchange`) |
    | Application startup file | `passenger.cjs` |
 
    فایل [passenger.cjs](passenger.cjs) یک shim است تا Passenger بتواند پروژه ESM را بارگذاری کند.
+
+   **نکته مهم:** اگر Application URL را یک **زیرپوشه** انتخاب کردید (نه دامنه/زیردامنه کامل)، حتماً
+   `BASE_PATH` را در مرحله بعد برابر همان زیرپوشه تنظیم کنید (مثلاً `BASE_PATH=/Exchange`)؛ در غیر این
+   صورت لینک‌های داخلی، فایل‌های CSS/JS/تصویر (`/static/...`) و ریدایرکت‌های ورود به آدرس ریشه دامنه
+   اشاره می‌کنند نه به زیرپوشه، و صفحه سفید/۴۰۴ یا استایل نیامده مشاهده می‌کنید.
 
 ۳. **متغیرهای محیطی** — یا از بخش *Environment variables* همان صفحه، یا با آپلود فایل `.env`
    در ریشه اپلیکیشن (سپس `chmod 600 .env`):
 
    ```ini
    NODE_ENV=production
+   APP_URL=https://your-domain.example.com/Exchange
+   BASE_PATH=/Exchange
    TRUST_PROXY=1
    COOKIE_SECURE=1
    SESSION_SECRET=<رشته تصادفی بلند>
@@ -252,7 +261,8 @@ Node ≥ ۲۰ ارائه کند. اگر این گزینه در cPanel وجود �
    UPLOAD_DIR=/home/USER/apps/mirdamad/public/uploads
    ```
 
-   `PORT` را تنظیم نکنید؛ Passenger خودش پورت را مدیریت می‌کند.
+   `PORT` را تنظیم نکنید؛ Passenger خودش پورت را مدیریت می‌کند. اگر Application URL دامنه/زیردامنه
+   کامل است (بدون زیرپوشه)، `APP_URL` را بدون `/Exchange` بگذارید و `BASE_PATH` را کلاً حذف کنید.
 
 ۴. **نصب وابستگی‌ها** — دکمه *Run NPM Install* در همان صفحه، یا در ترمینال با فعال‌سازی
    محیط مجازی (دستور `source /home/USER/nodevenv/.../bin/activate` که cPanel نمایش می‌دهد):

@@ -53,7 +53,10 @@ async function main() {
     await createUser({ username, password, displayName, role: 'admin', isActive: true });
     console.log(`✔ حساب مدیر «${username}» ساخته شد.`);
   }
-  console.log('   ورود: http://localhost:' + config.port + '/admin/login');
+  console.log('   ورود: ' + (config.appUrl || `http://127.0.0.1:${config.port}`) + config.basePath + '/admin/login');
+  if (config.isProduction && !config.appUrl) {
+    console.warn('⚠ APP_URL در .env تنظیم نشده؛ آدرس بالا فقط برای اجرای محلی معتبر است.');
+  }
 }
 
 main().catch((error) => {

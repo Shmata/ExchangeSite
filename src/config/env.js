@@ -17,8 +17,16 @@ const bool = (value, fallback = false) => {
   return ['1', 'true', 'yes', 'on'].includes(String(value).toLowerCase());
 };
 const resolve = (value, fallback) => path.resolve(rootDir, value || fallback);
+// Normalizes "/sub", "sub", "sub/" -> "/sub"; "" or "/" -> "" (mounted at root).
+const normalizeBasePath = (value) => {
+  const trimmed = (value || '').trim().replace(/\/+$/, '');
+  if (!trimmed || trimmed === '/') return '';
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+};
 
-const nodeEnv = process.env.NODE_ENV || 'development';
+// Default to production so the app fails safe (secure cookies, no debug
+// leakage) if a host like Passenger/cPanel doesn't propagate NODE_ENV.
+const nodeEnv = process.env.NODE_ENV || 'production';
 const isProduction = nodeEnv === 'production';
 
 export const config = {
@@ -27,7 +35,15 @@ export const config = {
   isProduction,
   isTest: nodeEnv === 'test',
   port: num(process.env.PORT, 3000),
-  host: process.env.HOST || '127.0.0.1',
+  // 0.0.0.0 so the app is reachable on shared hosts/containers that proxy
+  // from outside localhost; set HOST=127.0.0.1 explicitly for local-only use.
+  host: process.env.HOST || '0.0.0.0',
+  // Public base URL (e.g. https://exchange.example.com) used to print
+  // absolute links (admin login) instead of assuming localhost.
+  appUrl: (process.env.APP_URL || '').replace(/\/+$/, ''),
+  // Set when the app is deployed under a sub-path (e.g. https://host/Exchange)
+  // instead of the domain/subdomain root. Leave unset when at the root.
+  basePath: normalizeBasePath(process.env.BASE_PATH),
   trustProxy: bool(process.env.TRUST_PROXY, false),
   databaseFile: resolve(process.env.DATABASE_FILE, './data/mirdamad.sqlite'),
   uploadDir: resolve(process.env.UPLOAD_DIR, './public/uploads'),
@@ -45,7 +61,7 @@ export const config = {
     lockMinutes: num(process.env.ACCOUNT_LOCK_MINUTES, 15),
   },
   bootstrapAdmin: {
-    username: process.env.ADMIN_USERNAME || 'admin',
+    username: process.env.ADMIN_USERNAME || 'ExchangeAdmin',
     password: process.env.ADMIN_PASSWORD || '',
     name: process.env.ADMIN_NAME || 'مدیر سامانه',
   },

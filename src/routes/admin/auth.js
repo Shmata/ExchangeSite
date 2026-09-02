@@ -15,7 +15,12 @@ import { loginSchema, passwordChangeSchema, validate } from '../../validation/sc
 const router = Router();
 
 const safeNext = (value) => {
-  const target = String(value || '');
+  let target = String(value || '');
+  // `next` may come from req.originalUrl (includes BASE_PATH); strip it so the
+  // value stays mount-relative, matching every other res.redirect() call here.
+  if (config.basePath && target.startsWith(config.basePath)) {
+    target = target.slice(config.basePath.length) || '/admin';
+  }
   return target.startsWith('/admin') && !target.startsWith('//') ? target : '/admin';
 };
 
@@ -65,7 +70,7 @@ router.post('/login', loginLimiter, redirectIfAuthenticated, async (req, res, ne
 
 router.post('/logout', requireAuth, (req, res) => {
   req.session.destroy(() => {
-    res.clearCookie(config.session.name);
+    res.clearCookie(config.session.name, { path: config.basePath || '/' });
     res.redirect('/admin/login');
   });
 });

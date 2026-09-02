@@ -1,6 +1,6 @@
 <%- include('../partials/head') %>
 
-<form class="panel form-panel" method="post" action="/admin/content" novalidate>
+<form class="panel form-panel" method="post" action="<%= mountPath %>/admin/content" novalidate>
   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
   <% const groups = { general: 'اطلاعات عمومی', home: 'صفحه اصلی', contact: 'اطلاعات تماس', social: 'شبکه‌های اجتماعی', guide: 'راهنمای خرید و فروش' }; %>
@@ -24,7 +24,7 @@
 
   <div class="form-actions">
     <button class="btn btn--primary" type="submit">ذخیره اطلاعات سایت</button>
-    <a class="btn btn--ghost" href="/" target="_blank" rel="noopener">مشاهده سایت</a>
+    <a class="btn btn--ghost" href="<%= mountPath %>/" target="_blank" rel="noopener">مشاهده سایت</a>
   </div>
 </form>
 

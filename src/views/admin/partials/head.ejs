@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title><%= title %> | پنل مدیریت صرافی میرداماد</title>
-  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/css/fonts.css">
-  <link rel="stylesheet" href="/static/css/admin.css">
+  <link rel="icon" href="<%= mountPath %>/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="<%= mountPath %>/static/css/fonts.css">
+  <link rel="stylesheet" href="<%= mountPath %>/static/css/admin.css">
 </head>
 <body class="admin">
 <a class="skip-link" href="#admin-main">پرش به محتوا</a>
@@ -23,17 +23,17 @@
     </div>
 
     <nav class="admin__nav" aria-label="منوی مدیریت">
-      <a href="/admin" class="<%= currentPath === '/admin' || currentPath === '/admin/' ? 'is-active' : '' %>">داشبورد</a>
-      <a href="/admin/currencies" class="<%= currentPath.startsWith('/admin/currencies') ? 'is-active' : '' %>">ارزها</a>
-      <a href="/admin/coins" class="<%= currentPath.startsWith('/admin/coins') ? 'is-active' : '' %>">سکه‌ها</a>
-      <a href="/admin/history" class="<%= currentPath.startsWith('/admin/history') ? 'is-active' : '' %>">تاریخچه قیمت</a>
-      <a href="/admin/content" class="<%= currentPath === '/admin/content' ? 'is-active' : '' %>">محتوای سایت</a>
-      <a href="/admin/content/faqs" class="<%= currentPath.startsWith('/admin/content/faqs') ? 'is-active' : '' %>">پرسش‌های متداول</a>
-      <a href="/admin/content/announcements" class="<%= currentPath.startsWith('/admin/content/announcements') ? 'is-active' : '' %>">اطلاعیه‌ها</a>
+      <a href="<%= mountPath %>/admin" class="<%= currentPath === '/admin' || currentPath === '/admin/' ? 'is-active' : '' %>">داشبورد</a>
+      <a href="<%= mountPath %>/admin/currencies" class="<%= currentPath.startsWith('/admin/currencies') ? 'is-active' : '' %>">ارزها</a>
+      <a href="<%= mountPath %>/admin/coins" class="<%= currentPath.startsWith('/admin/coins') ? 'is-active' : '' %>">سکه‌ها</a>
+      <a href="<%= mountPath %>/admin/history" class="<%= currentPath.startsWith('/admin/history') ? 'is-active' : '' %>">تاریخچه قیمت</a>
+      <a href="<%= mountPath %>/admin/content" class="<%= currentPath === '/admin/content' ? 'is-active' : '' %>">محتوای سایت</a>
+      <a href="<%= mountPath %>/admin/content/faqs" class="<%= currentPath.startsWith('/admin/content/faqs') ? 'is-active' : '' %>">پرسش‌های متداول</a>
+      <a href="<%= mountPath %>/admin/content/announcements" class="<%= currentPath.startsWith('/admin/content/announcements') ? 'is-active' : '' %>">اطلاعیه‌ها</a>
       <% if (currentUser && currentUser.role === 'admin') { %>
-        <a href="/admin/users" class="<%= currentPath.startsWith('/admin/users') ? 'is-active' : '' %>">کاربران</a>
+        <a href="<%= mountPath %>/admin/users" class="<%= currentPath.startsWith('/admin/users') ? 'is-active' : '' %>">کاربران</a>
       <% } %>
-      <a href="/" target="_blank" rel="noopener">مشاهده سایت ↗</a>
+      <a href="<%= mountPath %>/" target="_blank" rel="noopener">مشاهده سایت ↗</a>
     </nav>
   </aside>
 
@@ -42,11 +42,11 @@
       <button class="admin__menu-btn" type="button" data-sidebar-toggle aria-label="نمایش منو">☰</button>
       <h1 class="admin__title"><%= title %></h1>
       <div class="admin__user">
-        <a href="/admin/profile" class="admin__user-name">
+        <a href="<%= mountPath %>/admin/profile" class="admin__user-name">
           <%= currentUser ? currentUser.display_name : '' %>
           <small><%= currentUser && currentUser.role === 'admin' ? 'مدیر کل' : 'کارشناس' %></small>
         </a>
-        <form method="post" action="/admin/logout">
+        <form method="post" action="<%= mountPath %>/admin/logout">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <button class="btn btn--ghost btn--sm" type="submit">خروج</button>
         </form>

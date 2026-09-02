@@ -56,7 +56,7 @@
       <input type="file" id="flag_image_file" name="flag_image_file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
       <% if (currency && currency.flag_image) { %>
         <div class="file-preview">
-          <img src="<%= currency.flag_image %>" alt="پرچم فعلی" width="40" height="28">
+          <img src="<%= mountPath + currency.flag_image %>" alt="پرچم فعلی" width="40" height="28">
           <label class="checkbox">
             <input type="checkbox" name="remove_flag_image" value="1">
             <span>حذف تصویر فعلی</span>
@@ -118,7 +118,7 @@
 
   <div class="form-actions">
     <button class="btn btn--primary" type="submit"><%= currency ? 'ذخیره تغییرات' : 'ثبت ارز' %></button>
-    <a class="btn btn--ghost" href="/admin/currencies">انصراف</a>
+    <a class="btn btn--ghost" href="<%= mountPath %>/admin/currencies">انصراف</a>
   </div>
 </form>
 

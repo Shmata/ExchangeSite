@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>خطا | پنل مدیریت</title>
-  <link rel="stylesheet" href="/static/css/fonts.css">
-  <link rel="stylesheet" href="/static/css/admin.css">
+  <link rel="stylesheet" href="<%= mountPath %>/static/css/fonts.css">
+  <link rel="stylesheet" href="<%= mountPath %>/static/css/admin.css">
 </head>
 <body class="admin admin--login">
   <main class="login">
@@ -14,7 +14,7 @@
       <p class="error-page__code"><%= fmt.toPersianDigits(status) %></p>
       <h1 class="login__title">خطا</h1>
       <p class="login__lead"><%= message %></p>
-      <a class="btn btn--primary btn--block" href="/admin">بازگشت به پنل</a>
+      <a class="btn btn--primary btn--block" href="<%= mountPath %>/admin">بازگشت به پنل</a>
     </div>
   </main>
 </body>

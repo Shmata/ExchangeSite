@@ -30,7 +30,13 @@ export function createApp({ migrate = true } = {}) {
   app.set('x-powered-by', false);
   if (config.trustProxy) app.set('trust proxy', 1);
 
-  app.use(
+  // Everything is mounted on this router so the app also works when deployed
+  // under a sub-path (config.basePath, e.g. cPanel "Application URL" = a
+  // folder). Express strips the mount prefix from req.path for every layer
+  // below, so all routes/redirects/404 checks stay unaware of the prefix.
+  const router = express.Router();
+
+  router.use(
     helmet({
       contentSecurityPolicy: {
         directives: {
@@ -51,19 +57,34 @@ export function createApp({ migrate = true } = {}) {
       referrerPolicy: { policy: 'same-origin' },
     }),
   );
-  app.use(compression());
-  if (!config.isTest) app.use(morgan(config.isProduction ? 'combined' : 'dev'));
+  router.use(compression());
+  if (!config.isTest) router.use(morgan(config.isProduction ? 'combined' : 'dev'));
 
-  app.use(express.urlencoded({ extended: false, limit: '256kb' }));
-  app.use(express.json({ limit: '256kb' }));
+  router.use(express.urlencoded({ extended: false, limit: '256kb' }));
+  router.use(express.json({ limit: '256kb' }));
 
-  app.use('/static', express.static(path.join(config.rootDir, 'public'), { maxAge: config.isProduction ? '7d' : 0 }));
-  app.use('/uploads', express.static(config.uploadDir, { maxAge: config.isProduction ? '7d' : 0, index: false }));
-  app.use(
+  // res.redirect('/x') always produces an origin-absolute Location header, so
+  // it must be prefixed by hand here rather than relying on router mounting.
+  router.use((req, res, next) => {
+    if (config.basePath) {
+      const originalRedirect = res.redirect.bind(res);
+      res.redirect = (a, b) => {
+        const hasStatus = typeof a === 'number';
+        const url = hasStatus ? b : a;
+        const prefixed = typeof url === 'string' && url.startsWith('/') && !url.startsWith('//') ? config.basePath + url : url;
+        return hasStatus ? originalRedirect(a, prefixed) : originalRedirect(prefixed);
+      };
+    }
+    next();
+  });
+
+  router.use('/static', express.static(path.join(config.rootDir, 'public'), { maxAge: config.isProduction ? '7d' : 0 }));
+  router.use('/uploads', express.static(config.uploadDir, { maxAge: config.isProduction ? '7d' : 0, index: false }));
+  router.use(
     '/vendor/chart.js',
     express.static(path.join(config.rootDir, 'node_modules', 'chart.js', 'dist'), { maxAge: '30d', index: false }),
   );
-  app.use(
+  router.use(
     '/vendor/fonts',
     express.static(path.join(config.rootDir, 'node_modules', 'vazirmatn', 'fonts', 'webfonts'), {
       maxAge: '30d',
@@ -71,7 +92,7 @@ export function createApp({ migrate = true } = {}) {
     }),
   );
 
-  app.use(
+  router.use(
     session({
       store: new SQLiteStore({
         db: 'sessions.sqlite',
@@ -84,6 +105,7 @@ export function createApp({ migrate = true } = {}) {
       saveUninitialized: false,
       rolling: true,
       cookie: {
+        path: config.basePath || '/',
         httpOnly: true,
         sameSite: 'lax',
         secure: config.session.secure,
@@ -92,11 +114,11 @@ export function createApp({ migrate = true } = {}) {
     }),
   );
 
-  app.use(csrfProtection);
-  app.use(loadCurrentUser);
+  router.use(csrfProtection);
+  router.use(loadCurrentUser);
 
   // Simple session-backed flash messages.
-  app.use((req, res, next) => {
+  router.use((req, res, next) => {
     req.flash = (type, message) => {
       req.session.flash = req.session.flash || [];
       req.session.flash.push({ type, message });
@@ -106,23 +128,25 @@ export function createApp({ migrate = true } = {}) {
     next();
   });
 
-  app.use((req, res, next) => {
+  router.use((req, res, next) => {
     res.locals.settings = getSettings();
     res.locals.fmt = fmt;
     res.locals.currentPath = req.path;
     res.locals.query = req.query;
     res.locals.title = '';
     res.locals.metaDescription = '';
+    // Prefix for hrefs/asset URLs in templates so links work under a sub-path deployment.
+    res.locals.mountPath = config.basePath;
     // Safe payload for <script type="application/json"> data islands.
     res.locals.jsonScript = (value) => JSON.stringify(value ?? null).replace(/</g, '\\u003c');
     next();
   });
 
-  app.use('/api', apiLimiter, apiRoutes);
-  app.use('/admin', adminRoutes);
-  app.use('/', publicRoutes);
+  router.use('/api', apiLimiter, apiRoutes);
+  router.use('/admin', adminRoutes);
+  router.use('/', publicRoutes);
 
-  app.use((req, res) => {
+  router.use((req, res) => {
     res.status(404);
     if (req.path.startsWith('/api/')) return res.json({ error: 'not_found' });
     return res.render('public/error', {
@@ -133,7 +157,7 @@ export function createApp({ migrate = true } = {}) {
   });
 
   // eslint-disable-next-line no-unused-vars
-  app.use((err, req, res, next) => {
+  router.use((err, req, res, next) => {
     const status = err.status || err.statusCode || 500;
     if (status >= 500) console.error(err);
     const message = status < 500 ? err.message : 'خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کنید.';
@@ -146,6 +170,8 @@ export function createApp({ migrate = true } = {}) {
     }
     return res.status(status).render('public/error', { title: 'خطا', status, message });
   });
+
+  app.use(config.basePath || '/', router);
 
   return app;
 }

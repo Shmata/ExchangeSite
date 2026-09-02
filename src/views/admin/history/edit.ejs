@@ -1,6 +1,6 @@
 <%- include('../partials/head') %>
 
-<form class="panel form-panel form-panel--narrow" method="post" action="/admin/history/<%= kind %>/<%= record.id %>" novalidate>
+<form class="panel form-panel form-panel--narrow" method="post" action="<%= mountPath %>/admin/history/<%= kind %>/<%= record.id %>" novalidate>
   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
   <p class="form-lead">
@@ -36,7 +36,7 @@
 
   <div class="form-actions">
     <button class="btn btn--primary" type="submit">ذخیره تغییرات</button>
-    <a class="btn btn--ghost" href="/admin/history?kind=<%= kind %>">انصراف</a>
+    <a class="btn btn--ghost" href="<%= mountPath %>/admin/history?kind=<%= kind %>">انصراف</a>
   </div>
 </form>
 

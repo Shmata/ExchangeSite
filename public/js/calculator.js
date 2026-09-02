@@ -5,6 +5,7 @@
   const form = document.querySelector('[data-calculator]');
   if (!form) return;
 
+  const basePath = document.body.dataset.basePath || '';
   const amountInput = form.querySelector('[data-calc-amount]');
   const fromSelect = form.querySelector('[data-calc-from]');
   const toSelect = form.querySelector('[data-calc-to]');
@@ -81,7 +82,7 @@
       rate_type: selectedRateType(),
     });
 
-    fetch('/api/convert?' + params.toString(), { headers: { Accept: 'application/json' } })
+    fetch(basePath + '/api/convert?' + params.toString(), { headers: { Accept: 'application/json' } })
       .then(function (response) {
         return response.json().then(function (payload) {
           return { ok: response.ok, payload: payload };

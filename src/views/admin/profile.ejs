@@ -13,7 +13,7 @@
 
   <section class="panel">
     <header class="panel__head"><h2>تغییر رمز عبور</h2></header>
-    <form class="form-panel" method="post" action="/admin/profile/password" autocomplete="off" novalidate>
+    <form class="form-panel" method="post" action="<%= mountPath %>/admin/profile/password" autocomplete="off" novalidate>
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
       <div class="field field--block">

@@ -3,13 +3,13 @@
 <section class="page-head page-head--detail">
   <div class="container">
     <nav class="breadcrumb" aria-label="مسیر">
-      <a href="/">خانه</a><span aria-hidden="true">/</span>
-      <a href="/coins">نرخ سکه</a><span aria-hidden="true">/</span>
+      <a href="<%= mountPath %>/">خانه</a><span aria-hidden="true">/</span>
+      <a href="<%= mountPath %>/coins">نرخ سکه</a><span aria-hidden="true">/</span>
       <span><%= coin.name_fa %></span>
     </nav>
     <div class="detail-head">
       <% if (coin.image_path) { %>
-        <img class="detail-head__img" src="<%= coin.image_path %>" alt="<%= coin.name_fa %>" width="64" height="64">
+        <img class="detail-head__img" src="<%= mountPath + coin.image_path %>" alt="<%= coin.name_fa %>" width="64" height="64">
       <% } else { %>
         <span class="coin-card__badge" aria-hidden="true">
           <svg class="icon icon--lg"><use href="#coin"></use></svg>

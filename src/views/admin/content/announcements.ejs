@@ -29,8 +29,8 @@
               </td>
               <td data-label="عملیات">
                 <div class="row-actions">
-                  <a class="btn btn--ghost btn--xs" href="/admin/content/announcements/<%= item.id %>/edit">ویرایش</a>
-                  <form method="post" action="/admin/content/announcements/<%= item.id %>/delete" data-confirm="این اطلاعیه حذف شود؟">
+                  <a class="btn btn--ghost btn--xs" href="<%= mountPath %>/admin/content/announcements/<%= item.id %>/edit">ویرایش</a>
+                  <form method="post" action="<%= mountPath %>/admin/content/announcements/<%= item.id %>/delete" data-confirm="این اطلاعیه حذف شود؟">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button class="btn btn--danger btn--xs" type="submit">حذف</button>
                   </form>
@@ -47,7 +47,7 @@
   <section class="panel">
     <header class="panel__head">
       <h2><%= editing ? 'ویرایش اطلاعیه' : 'افزودن اطلاعیه' %></h2>
-      <% if (editing) { %><a class="btn btn--ghost btn--sm" href="/admin/content/announcements">اطلاعیه جدید</a><% } %>
+      <% if (editing) { %><a class="btn btn--ghost btn--sm" href="<%= mountPath %>/admin/content/announcements">اطلاعیه جدید</a><% } %>
     </header>
 
     <form class="form-panel" method="post"

@@ -3,7 +3,7 @@
     <% const params = new URLSearchParams(Object.entries(query).filter(([key]) => key !== 'page').map(([key, value]) => [key, String(value)])); %>
     <% for (let page = 1; page <= history.pages; page += 1) { %>
       <% params.set('page', String(page)); %>
-      <a class="pagination__item <%= history.page === page ? 'is-active' : '' %>" href="<%= basePath %>?<%= params.toString() %>">
+      <a class="pagination__item <%= history.page === page ? 'is-active' : '' %>" href="<%= mountPath + basePath %>?<%= params.toString() %>">
         <%= fmt.toPersianDigits(page) %>
       </a>
     <% } %>

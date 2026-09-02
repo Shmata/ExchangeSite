@@ -17,11 +17,11 @@
     <div class="footer__col">
       <h3 class="footer__title">دسترسی سریع</h3>
       <ul class="footer__links">
-        <li><a href="/currencies">جدول نرخ ارز</a></li>
-        <li><a href="/coins">قیمت سکه</a></li>
-        <li><a href="/calculator">ماشین حساب تبدیل ارز</a></li>
-        <li><a href="/guide">راهنمای خرید و فروش</a></li>
-        <li><a href="/faq">پرسش‌های متداول</a></li>
+        <li><a href="<%= mountPath %>/currencies">جدول نرخ ارز</a></li>
+        <li><a href="<%= mountPath %>/coins">قیمت سکه</a></li>
+        <li><a href="<%= mountPath %>/calculator">ماشین حساب تبدیل ارز</a></li>
+        <li><a href="<%= mountPath %>/guide">راهنمای خرید و فروش</a></li>
+        <li><a href="<%= mountPath %>/faq">پرسش‌های متداول</a></li>
       </ul>
     </div>
 
@@ -50,12 +50,12 @@
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
       <span><%= settings.footer_note %></span>
-      <a href="/admin" class="footer__admin">ورود مدیران</a>
+      <a href="<%= mountPath %>/admin" class="footer__admin">ورود مدیران</a>
     </div>
   </div>
 </footer>
 
-<script src="/static/js/site.js" defer></script>
-<% (typeof pageScripts !== 'undefined' ? pageScripts : []).forEach((src) => { %><script src="<%= src %>" defer></script><% }); %>
+<script src="<%= mountPath %>/static/js/site.js" defer></script>
+<% (typeof pageScripts !== 'undefined' ? pageScripts : []).forEach((src) => { %><script src="<%= mountPath + src %>" defer></script><% }); %>
 </body>
 </html>

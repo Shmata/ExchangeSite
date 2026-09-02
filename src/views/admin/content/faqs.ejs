@@ -23,8 +23,8 @@
               </td>
               <td data-label="عملیات">
                 <div class="row-actions">
-                  <a class="btn btn--ghost btn--xs" href="/admin/content/faqs/<%= faq.id %>/edit">ویرایش</a>
-                  <form method="post" action="/admin/content/faqs/<%= faq.id %>/delete" data-confirm="این پرسش حذف شود؟">
+                  <a class="btn btn--ghost btn--xs" href="<%= mountPath %>/admin/content/faqs/<%= faq.id %>/edit">ویرایش</a>
+                  <form method="post" action="<%= mountPath %>/admin/content/faqs/<%= faq.id %>/delete" data-confirm="این پرسش حذف شود؟">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button class="btn btn--danger btn--xs" type="submit">حذف</button>
                   </form>
@@ -41,7 +41,7 @@
   <section class="panel">
     <header class="panel__head">
       <h2><%= editing ? 'ویرایش پرسش' : 'افزودن پرسش' %></h2>
-      <% if (editing) { %><a class="btn btn--ghost btn--sm" href="/admin/content/faqs">پرسش جدید</a><% } %>
+      <% if (editing) { %><a class="btn btn--ghost btn--sm" href="<%= mountPath %>/admin/content/faqs">پرسش جدید</a><% } %>
     </header>
 
     <form class="form-panel" method="post" action="<%= editing ? '/admin/content/faqs/' + editing.id : '/admin/content/faqs' %>" novalidate>

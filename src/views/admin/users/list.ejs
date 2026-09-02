@@ -27,9 +27,9 @@
               </td>
               <td data-label="عملیات">
                 <div class="row-actions">
-                  <a class="btn btn--ghost btn--xs" href="/admin/users/<%= user.id %>/edit">ویرایش</a>
+                  <a class="btn btn--ghost btn--xs" href="<%= mountPath %>/admin/users/<%= user.id %>/edit">ویرایش</a>
                   <% if (user.id !== currentUser.id) { %>
-                    <form method="post" action="/admin/users/<%= user.id %>/delete" data-confirm="کاربر «<%= user.display_name %>» حذف شود؟">
+                    <form method="post" action="<%= mountPath %>/admin/users/<%= user.id %>/delete" data-confirm="کاربر «<%= user.display_name %>» حذف شود؟">
                       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                       <button class="btn btn--danger btn--xs" type="submit">حذف</button>
                     </form>
@@ -45,7 +45,7 @@
 
   <section class="panel">
     <header class="panel__head"><h2>افزودن کاربر</h2></header>
-    <form class="form-panel" method="post" action="/admin/users" autocomplete="off" novalidate>
+    <form class="form-panel" method="post" action="<%= mountPath %>/admin/users" autocomplete="off" novalidate>
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
       <div class="field field--block">

@@ -7,12 +7,12 @@
 
     <div class="range-tabs" role="group" aria-label="انتخاب بازه زمانی">
       <% Object.entries(ranges).forEach(([key, value]) => { %>
-        <a class="range-tab <%= range.range === key ? 'is-active' : '' %>" href="<%= basePath %>?range=<%= key %>"><%= value.label %></a>
+        <a class="range-tab <%= range.range === key ? 'is-active' : '' %>" href="<%= mountPath + basePath %>?range=<%= key %>"><%= value.label %></a>
       <% }); %>
     </div>
   </div>
 
-  <form class="range-form" method="get" action="<%= basePath %>">
+  <form class="range-form" method="get" action="<%= mountPath + basePath %>">
     <input type="hidden" name="range" value="custom">
     <div class="field">
       <label for="range-from">از تاریخ</label>

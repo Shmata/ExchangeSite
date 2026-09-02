@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>ورود به پنل مدیریت | صرافی میرداماد</title>
-  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/css/fonts.css">
-  <link rel="stylesheet" href="/static/css/admin.css">
+  <link rel="icon" href="<%= mountPath %>/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="<%= mountPath %>/static/css/fonts.css">
+  <link rel="stylesheet" href="<%= mountPath %>/static/css/admin.css">
 </head>
 <body class="admin admin--login">
   <main class="login">
@@ -27,7 +27,7 @@
         <div class="alert alert--error" role="alert"><%= error %></div>
       <% } %>
 
-      <form method="post" action="/admin/login" autocomplete="off" novalidate>
+      <form method="post" action="<%= mountPath %>/admin/login" autocomplete="off" novalidate>
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <input type="hidden" name="next" value="<%= next %>">
 
@@ -47,7 +47,7 @@
       <p class="login__note">
         دسترسی به این بخش فقط برای کاربران مجاز است. تلاش‌های ناموفق ثبت و محدود می‌شود.
       </p>
-      <a class="login__back" href="/">بازگشت به سایت</a>
+      <a class="login__back" href="<%= mountPath %>/">بازگشت به سایت</a>
     </div>
   </main>
 </body>

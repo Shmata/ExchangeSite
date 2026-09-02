@@ -5,12 +5,12 @@
     <header class="panel__head">
       <h2>رکوردهای تاریخچه</h2>
       <div class="tab-switch">
-        <a class="tab-switch__item <%= kind === 'currency' ? 'is-active' : '' %>" href="/admin/history?kind=currency">ارزها</a>
-        <a class="tab-switch__item <%= kind === 'coin' ? 'is-active' : '' %>" href="/admin/history?kind=coin">سکه‌ها</a>
+        <a class="tab-switch__item <%= kind === 'currency' ? 'is-active' : '' %>" href="<%= mountPath %>/admin/history?kind=currency">ارزها</a>
+        <a class="tab-switch__item <%= kind === 'coin' ? 'is-active' : '' %>" href="<%= mountPath %>/admin/history?kind=coin">سکه‌ها</a>
       </div>
     </header>
 
-    <form class="filter-bar" method="get" action="/admin/history">
+    <form class="filter-bar" method="get" action="<%= mountPath %>/admin/history">
       <input type="hidden" name="kind" value="<%= kind %>">
       <div class="field">
         <label for="parent"><%= kind === 'coin' ? 'سکه' : 'ارز' %></label>
@@ -48,7 +48,7 @@
         <input type="date" id="to" name="to" value="<%= query.to || '' %>">
       </div>
       <button class="btn btn--outline btn--sm" type="submit">اعمال فیلتر</button>
-      <a class="btn btn--ghost btn--sm" href="/admin/history?kind=<%= kind %>">پاک کردن</a>
+      <a class="btn btn--ghost btn--sm" href="<%= mountPath %>/admin/history?kind=<%= kind %>">پاک کردن</a>
     </form>
 
     <div class="table-wrap">
@@ -73,8 +73,8 @@
               <td data-label="ثبت‌کننده"><%= record.created_by_name || 'سیستم' %></td>
               <td data-label="عملیات">
                 <div class="row-actions">
-                  <a class="btn btn--ghost btn--xs" href="/admin/history/<%= kind %>/<%= record.id %>/edit">ویرایش</a>
-                  <form method="post" action="/admin/history/<%= kind %>/<%= record.id %>/delete" data-confirm="این رکورد حذف شود؟">
+                  <a class="btn btn--ghost btn--xs" href="<%= mountPath %>/admin/history/<%= kind %>/<%= record.id %>/edit">ویرایش</a>
+                  <form method="post" action="<%= mountPath %>/admin/history/<%= kind %>/<%= record.id %>/delete" data-confirm="این رکورد حذف شود؟">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button class="btn btn--danger btn--xs" type="submit">حذف</button>
                   </form>
@@ -97,7 +97,7 @@
       <h2>ثبت رکورد جدید</h2>
     </header>
 
-    <form class="form-panel" method="post" action="/admin/history/<%= kind %>" novalidate>
+    <form class="form-panel" method="post" action="<%= mountPath %>/admin/history/<%= kind %>" novalidate>
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
       <div class="field field--block">

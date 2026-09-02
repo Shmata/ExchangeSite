@@ -32,7 +32,7 @@
       <input type="file" id="image_file" name="image_file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
       <% if (coin && coin.image_path) { %>
         <div class="file-preview">
-          <img src="<%= coin.image_path %>" alt="تصویر فعلی" width="48" height="48">
+          <img src="<%= mountPath + coin.image_path %>" alt="تصویر فعلی" width="48" height="48">
           <label class="checkbox">
             <input type="checkbox" name="remove_image" value="1">
             <span>حذف تصویر فعلی</span>
@@ -82,7 +82,7 @@
 
   <div class="form-actions">
     <button class="btn btn--primary" type="submit"><%= coin ? 'ذخیره تغییرات' : 'ثبت سکه' %></button>
-    <a class="btn btn--ghost" href="/admin/coins">انصراف</a>
+    <a class="btn btn--ghost" href="<%= mountPath %>/admin/coins">انصراف</a>
   </div>
 </form>
 

@@ -6,11 +6,11 @@
   <title><%= title || settings.site_title %></title>
   <meta name="description" content="<%= metaDescription || settings.site_tagline %>">
   <meta name="theme-color" content="#0d2542">
-  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/css/fonts.css">
-  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="icon" href="<%= mountPath %>/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="<%= mountPath %>/static/css/fonts.css">
+  <link rel="stylesheet" href="<%= mountPath %>/static/css/site.css">
 </head>
-<body>
+<body data-base-path="<%= mountPath %>">
 <%- include('./icons') %>
 <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
 
@@ -31,7 +31,7 @@
   </div>
 
   <div class="container nav">
-    <a class="brand" href="/">
+    <a class="brand" href="<%= mountPath %>/">
       <span class="brand__mark" aria-hidden="true">م</span>
       <span class="brand__text">
         <strong><%= settings.site_title %></strong>
@@ -45,13 +45,13 @@
     </button>
 
     <nav id="primary-nav" class="nav__menu" data-nav aria-label="منوی اصلی">
-      <a href="/" class="<%= currentPath === '/' ? 'is-active' : '' %>">خانه</a>
-      <a href="/currencies" class="<%= currentPath.startsWith('/currencies') ? 'is-active' : '' %>">نرخ ارز</a>
-      <a href="/coins" class="<%= currentPath.startsWith('/coins') ? 'is-active' : '' %>">نرخ سکه</a>
-      <a href="/calculator" class="<%= currentPath === '/calculator' ? 'is-active' : '' %>">ماشین حساب</a>
-      <a href="/guide" class="<%= currentPath === '/guide' ? 'is-active' : '' %>">راهنما</a>
-      <a href="/faq" class="<%= currentPath === '/faq' ? 'is-active' : '' %>">سوالات متداول</a>
-      <a href="/contact" class="btn btn--sm btn--primary">تماس با ما</a>
+      <a href="<%= mountPath %>/" class="<%= currentPath === '/' ? 'is-active' : '' %>">خانه</a>
+      <a href="<%= mountPath %>/currencies" class="<%= currentPath.startsWith('/currencies') ? 'is-active' : '' %>">نرخ ارز</a>
+      <a href="<%= mountPath %>/coins" class="<%= currentPath.startsWith('/coins') ? 'is-active' : '' %>">نرخ سکه</a>
+      <a href="<%= mountPath %>/calculator" class="<%= currentPath === '/calculator' ? 'is-active' : '' %>">ماشین حساب</a>
+      <a href="<%= mountPath %>/guide" class="<%= currentPath === '/guide' ? 'is-active' : '' %>">راهنما</a>
+      <a href="<%= mountPath %>/faq" class="<%= currentPath === '/faq' ? 'is-active' : '' %>">سوالات متداول</a>
+      <a href="<%= mountPath %>/contact" class="btn btn--sm btn--primary">تماس با ما</a>
     </nav>
   </div>
 </header>

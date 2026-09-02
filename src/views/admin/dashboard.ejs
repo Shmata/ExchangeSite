@@ -27,7 +27,7 @@
   <section class="panel">
     <header class="panel__head">
       <h2>آخرین بروزرسانی نرخ ارزها</h2>
-      <a class="btn btn--ghost btn--sm" href="/admin/currencies">مدیریت ارزها</a>
+      <a class="btn btn--ghost btn--sm" href="<%= mountPath %>/admin/currencies">مدیریت ارزها</a>
     </header>
     <div class="table-wrap">
       <table class="data-table">
@@ -65,7 +65,7 @@
   <section class="panel">
     <header class="panel__head">
       <h2>سکه‌ها</h2>
-      <a class="btn btn--ghost btn--sm" href="/admin/coins">مدیریت سکه‌ها</a>
+      <a class="btn btn--ghost btn--sm" href="<%= mountPath %>/admin/coins">مدیریت سکه‌ها</a>
     </header>
     <ul class="mini-list">
       <% recentCoins.forEach((coin) => { %>
@@ -81,7 +81,7 @@
   <section class="panel panel--wide">
     <header class="panel__head">
       <h2>آخرین رکوردهای تاریخچه ارز</h2>
-      <a class="btn btn--ghost btn--sm" href="/admin/history">مدیریت تاریخچه</a>
+      <a class="btn btn--ghost btn--sm" href="<%= mountPath %>/admin/history">مدیریت تاریخچه</a>
     </header>
     <div class="table-wrap">
       <table class="data-table">

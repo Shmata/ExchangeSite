@@ -4,12 +4,12 @@
   <header class="panel__head">
     <h2>تاریخچه قیمت <%= coin.name_fa %></h2>
     <div class="row-actions">
-      <a class="btn btn--ghost btn--sm" href="/admin/coins">بازگشت</a>
-      <a class="btn btn--primary btn--sm" href="/admin/history?kind=coin&parent=<%= coin.id %>">افزودن رکورد</a>
+      <a class="btn btn--ghost btn--sm" href="<%= mountPath %>/admin/coins">بازگشت</a>
+      <a class="btn btn--primary btn--sm" href="<%= mountPath %>/admin/history?kind=coin&parent=<%= coin.id %>">افزودن رکورد</a>
     </div>
   </header>
 
-  <form class="filter-bar" method="get" action="/admin/coins/<%= coin.id %>/history">
+  <form class="filter-bar" method="get" action="<%= mountPath %>/admin/coins/<%= coin.id %>/history">
     <div class="field">
       <label for="range">بازه</label>
       <select id="range" name="range">
@@ -70,8 +70,8 @@
             <td data-label="ثبت‌کننده"><%= record.created_by_name || 'سیستم' %></td>
             <td data-label="عملیات">
               <div class="row-actions">
-                <a class="btn btn--ghost btn--xs" href="/admin/history/coin/<%= record.id %>/edit">ویرایش</a>
-                <form method="post" action="/admin/history/coin/<%= record.id %>/delete" data-confirm="این رکورد تاریخچه حذف شود؟">
+                <a class="btn btn--ghost btn--xs" href="<%= mountPath %>/admin/history/coin/<%= record.id %>/edit">ویرایش</a>
+                <form method="post" action="<%= mountPath %>/admin/history/coin/<%= record.id %>/delete" data-confirm="این رکورد تاریخچه حذف شود؟">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <button class="btn btn--danger btn--xs" type="submit">حذف</button>
                 </form>

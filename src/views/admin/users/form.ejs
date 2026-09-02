@@ -1,6 +1,6 @@
 <%- include('../partials/head') %>
 
-<form class="panel form-panel form-panel--narrow" method="post" action="/admin/users/<%= user.id %>" autocomplete="off" novalidate>
+<form class="panel form-panel form-panel--narrow" method="post" action="<%= mountPath %>/admin/users/<%= user.id %>" autocomplete="off" novalidate>
   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
   <p class="form-lead">نام کاربری: <strong dir="ltr"><%= user.username %></strong> (قابل تغییر نیست)</p>
@@ -34,7 +34,7 @@
 
   <div class="form-actions">
     <button class="btn btn--primary" type="submit">ذخیره تغییرات</button>
-    <a class="btn btn--ghost" href="/admin/users">انصراف</a>
+    <a class="btn btn--ghost" href="<%= mountPath %>/admin/users">انصراف</a>
   </div>
 </form>
 
