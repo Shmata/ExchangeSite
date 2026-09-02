@@ -2,9 +2,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
-dotenv.config();
-
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+// Load .env from the project root so the app also works when the process
+// is started from another directory (Passenger / cPanel, cron jobs, ...).
+dotenv.config({ path: path.join(rootDir, '.env') });
 
 const num = (value, fallback) => {
   const parsed = Number.parseInt(value ?? '', 10);

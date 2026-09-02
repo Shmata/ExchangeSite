@@ -216,6 +216,80 @@ npm start                        # پشت nginx با TRUST_PROXY=1
 نکات: پوشه‌های `data/` (پایگاه داده و نشست‌ها) و `public/uploads/` باید در بکاپ قرار گیرند؛
 `SESSION_SECRET` قوی تنظیم شود؛ TLS در لایه reverse proxy پایان یابد.
 
+### استقرار روی cPanel (Setup Node.js App)
+
+**نیازی به ساخت دیتابیس یا کاربر دیتابیس در cPanel نیست.** این پروژه از SQLite استفاده می‌کند که
+یک فایل ساده است (`data/mirdamad.sqlite`) و با اجرای `npm run migrate` روی سرور ساخته می‌شود؛
+بخش MySQL / phpMyAdmin اصلاً درگیر نمی‌شود.
+
+**پیش‌نیاز:** هاست باید «Setup Node.js App» (Node.js Selector / Passenger) داشته باشد و
+Node ≥ ۲۰ ارائه کند. اگر این گزینه در cPanel وجود ندارد، اجرای این برنامه روی آن هاست ممکن نیست.
+
+۱. **آپلود فایل‌ها** — همه پروژه به‌جز `node_modules/`، `data/`، `.env` و `public/uploads/*`
+   در مسیری خارج از `public_html` قرار گیرد، مثلاً `/home/USER/apps/mirdamad`.
+
+۲. **ساخت اپلیکیشن** در cPanel → *Setup Node.js App* → *Create Application*:
+
+   | فیلد | مقدار |
+   | --- | --- |
+   | Node.js version | ۲۰ یا بالاتر |
+   | Application mode | Production |
+   | Application root | `apps/mirdamad` |
+   | Application URL | دامنه یا زیردامنه موردنظر |
+   | Application startup file | `passenger.cjs` |
+
+   فایل [passenger.cjs](passenger.cjs) یک shim است تا Passenger بتواند پروژه ESM را بارگذاری کند.
+
+۳. **متغیرهای محیطی** — یا از بخش *Environment variables* همان صفحه، یا با آپلود فایل `.env`
+   در ریشه اپلیکیشن (سپس `chmod 600 .env`):
+
+   ```ini
+   NODE_ENV=production
+   TRUST_PROXY=1
+   COOKIE_SECURE=1
+   SESSION_SECRET=<رشته تصادفی بلند>
+   DATABASE_FILE=/home/USER/mirdamad-data/mirdamad.sqlite
+   UPLOAD_DIR=/home/USER/apps/mirdamad/public/uploads
+   ```
+
+   `PORT` را تنظیم نکنید؛ Passenger خودش پورت را مدیریت می‌کند.
+
+۴. **نصب وابستگی‌ها** — دکمه *Run NPM Install* در همان صفحه، یا در ترمینال با فعال‌سازی
+   محیط مجازی (دستور `source /home/USER/nodevenv/.../bin/activate` که cPanel نمایش می‌دهد):
+
+   ```bash
+   cd ~/apps/mirdamad
+   npm ci --omit=dev
+   # اگر better-sqlite3 باینری آماده پیدا نکرد:
+   npm rebuild better-sqlite3 --build-from-source
+   ```
+
+۵. **آماده‌سازی پایگاه داده** (در همان محیط مجازی):
+
+   ```bash
+   mkdir -p /home/USER/mirdamad-data
+   npm run migrate          # ساخت جدول‌ها
+   npm run create-admin     # ساخت حساب مدیر
+   # npm run seed           # فقط اگر داده نمونه می‌خواهید
+   ```
+
+۶. **دسترسی‌ها و راه‌اندازی مجدد**:
+
+   ```bash
+   chmod 700 /home/USER/mirdamad-data
+   chmod 755 ~/apps/mirdamad/public/uploads
+   mkdir -p ~/apps/mirdamad/tmp && touch ~/apps/mirdamad/tmp/restart.txt   # ری‌استارت اپ
+   ```
+
+۷. **SSL** را با AutoSSL فعال کنید و ریدایرکت HTTPS را در *Domains → Force HTTPS Redirect* روشن کنید
+   (چون `COOKIE_SECURE=1` است، بدون HTTPS ورود به پنل کار نمی‌کند).
+
+**بکاپ:** فقط دو مسیر مهم است — فایل `mirdamad.sqlite` (و `sessions.sqlite` کنار آن) و پوشه
+`public/uploads/`. کپی ساده فایل کافی است.
+
+**بروزرسانی نسخه:** فایل‌ها را جایگزین کنید، `npm ci --omit=dev` و `npm run migrate` را اجرا کنید،
+سپس `touch tmp/restart.txt`.
+
 ---
 
 ## موارد باقی‌مانده (باید توسط کسب‌وکار تکمیل شود)
