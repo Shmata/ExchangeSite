@@ -1,0 +1,69 @@
+<form class="calc-form" data-calculator action="/calculator" method="get" novalidate>
+  <div class="calc-form__row">
+    <div class="field field--block">
+      <label for="calc-amount">مبلغ</label>
+      <input
+        type="text"
+        inputmode="decimal"
+        id="calc-amount"
+        name="amount"
+        data-calc-amount
+        value="<%= form.amount %>"
+        placeholder="مثلاً ۱۰۰"
+        autocomplete="off"
+        required>
+      <p class="field__error" data-calc-error hidden></p>
+    </div>
+  </div>
+
+  <div class="calc-form__row calc-form__row--pair">
+    <div class="field field--block">
+      <label for="calc-from">از</label>
+      <select id="calc-from" name="from" data-calc-from>
+        <% options.forEach((option) => { %>
+          <option value="<%= option.code %>" <%= form.from === option.code ? 'selected' : '' %>>
+            <%= option.flag_emoji ? option.flag_emoji + ' ' : '' %><%= option.name_fa %> (<%= option.code %>)
+          </option>
+        <% }); %>
+      </select>
+    </div>
+
+    <button type="button" class="calc-swap" data-calc-swap aria-label="جابه‌جایی مبدأ و مقصد">⇄</button>
+
+    <div class="field field--block">
+      <label for="calc-to">به</label>
+      <select id="calc-to" name="to" data-calc-to>
+        <% options.forEach((option) => { %>
+          <option value="<%= option.code %>" <%= form.to === option.code ? 'selected' : '' %>>
+            <%= option.flag_emoji ? option.flag_emoji + ' ' : '' %><%= option.name_fa %> (<%= option.code %>)
+          </option>
+        <% }); %>
+      </select>
+    </div>
+  </div>
+
+  <fieldset class="field field--block rate-type">
+    <legend>نوع نرخ</legend>
+    <div class="segmented">
+      <% ['buy', 'sell', 'transfer'].forEach((type) => { %>
+        <label class="segmented__item">
+          <input type="radio" name="rate_type" value="<%= type %>" <%= form.rate_type === type ? 'checked' : '' %> data-calc-type>
+          <span><%= type === 'buy' ? 'خرید' : (type === 'sell' ? 'فروش' : 'حواله') %></span>
+        </label>
+      <% }); %>
+    </div>
+  </fieldset>
+
+  <button type="submit" class="btn btn--primary btn--block" data-calc-submit>محاسبه کن</button>
+
+  <div class="calc-result" data-calc-result hidden>
+    <div class="calc-result__amount">
+      <span data-calc-output>—</span>
+    </div>
+    <p class="calc-result__meta" data-calc-meta></p>
+  </div>
+
+  <p class="note note--small">
+    محاسبه بر اساس نرخ‌های اعلامی این صفحه انجام می‌شود و قیمت قطعی معامله نیست.
+  </p>
+</form>

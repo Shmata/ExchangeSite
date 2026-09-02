@@ -1,0 +1,56 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+const num = (value, fallback) => {
+  const parsed = Number.parseInt(value ?? '', 10);
+  return Number.isFinite(parsed) ? parsed : fallback;
+};
+const bool = (value, fallback = false) => {
+  if (value === undefined || value === '') return fallback;
+  return ['1', 'true', 'yes', 'on'].includes(String(value).toLowerCase());
+};
+const resolve = (value, fallback) => path.resolve(rootDir, value || fallback);
+
+const nodeEnv = process.env.NODE_ENV || 'development';
+const isProduction = nodeEnv === 'production';
+
+export const config = {
+  rootDir,
+  nodeEnv,
+  isProduction,
+  isTest: nodeEnv === 'test',
+  port: num(process.env.PORT, 3000),
+  host: process.env.HOST || '127.0.0.1',
+  trustProxy: bool(process.env.TRUST_PROXY, false),
+  databaseFile: resolve(process.env.DATABASE_FILE, './data/mirdamad.sqlite'),
+  uploadDir: resolve(process.env.UPLOAD_DIR, './public/uploads'),
+  uploadMaxBytes: num(process.env.UPLOAD_MAX_BYTES, 1024 * 1024),
+  session: {
+    secret: process.env.SESSION_SECRET || 'insecure-development-secret',
+    name: process.env.SESSION_NAME || 'mirdamad.sid',
+    ttlMinutes: num(process.env.SESSION_TTL_MINUTES, 120),
+    secure: bool(process.env.COOKIE_SECURE, isProduction),
+  },
+  login: {
+    windowMinutes: num(process.env.LOGIN_RATE_WINDOW_MINUTES, 15),
+    maxAttempts: num(process.env.LOGIN_RATE_MAX_ATTEMPTS, 8),
+    lockThreshold: num(process.env.ACCOUNT_LOCK_THRESHOLD, 10),
+    lockMinutes: num(process.env.ACCOUNT_LOCK_MINUTES, 15),
+  },
+  bootstrapAdmin: {
+    username: process.env.ADMIN_USERNAME || 'admin',
+    password: process.env.ADMIN_PASSWORD || '',
+    name: process.env.ADMIN_NAME || 'مدیر سامانه',
+  },
+};
+
+if (config.isProduction && config.session.secret === 'insecure-development-secret') {
+  throw new Error('SESSION_SECRET must be configured with a strong random value in production.');
+}
+
+export default config;

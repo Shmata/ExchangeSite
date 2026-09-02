@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+
+<form class="panel form-panel" method="post" action="/admin/content" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <% const groups = { general: 'اطلاعات عمومی', home: 'صفحه اصلی', contact: 'اطلاعات تماس', social: 'شبکه‌های اجتماعی', guide: 'راهنمای خرید و فروش' }; %>
+  <% Object.entries(groups).forEach(([group, groupTitle]) => { %>
+    <fieldset class="form-fieldset">
+      <legend><%= groupTitle %></legend>
+      <div class="form-grid">
+        <% definitions.filter((d) => d.group === group).forEach((definition) => { %>
+          <div class="field field--block <%= definition.type === 'textarea' ? 'field--full' : '' %>">
+            <label for="<%= definition.key %>"><%= definition.label %></label>
+            <% if (definition.type === 'textarea') { %>
+              <textarea id="<%= definition.key %>" name="<%= definition.key %>" rows="4" maxlength="4000"><%= settings[definition.key] %></textarea>
+            <% } else { %>
+              <input type="text" id="<%= definition.key %>" name="<%= definition.key %>" value="<%= settings[definition.key] %>" maxlength="500">
+            <% } %>
+          </div>
+        <% }); %>
+      </div>
+    </fieldset>
+  <% }); %>
+
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit">ذخیره اطلاعات سایت</button>
+    <a class="btn btn--ghost" href="/" target="_blank" rel="noopener">مشاهده سایت</a>
+  </div>
+</form>
+
+<%- include('../partials/foot') %>

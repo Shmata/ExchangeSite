@@ -1,0 +1,185 @@
+<%- include('../partials/head') %>
+
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="badge badge--light">صرافی مجاز میرداماد</span>
+      <h1 class="hero__title"><%= settings.hero_title %></h1>
+      <p class="hero__subtitle"><%= settings.hero_subtitle %></p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/currencies">مشاهده جدول نرخ‌ها</a>
+        <a class="btn btn--outline" href="/calculator">ماشین حساب تبدیل ارز</a>
+      </div>
+      <ul class="hero__stats">
+        <li>
+          <strong><%= fmt.formatNumber(currencies.length) %></strong>
+          <span>ارز فعال</span>
+        </li>
+        <li>
+          <strong><%= fmt.formatNumber(coins.length) %></strong>
+          <span>نوع سکه</span>
+        </li>
+        <li>
+          <strong><%= fmt.formatRelative(currencies.length ? currencies[0].rates_updated_at : null) %></strong>
+          <span>آخرین بروزرسانی</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero__cards">
+      <% featured.forEach((currency) => { %>
+        <article class="rate-card">
+          <header class="rate-card__head">
+            <span class="flag" aria-hidden="true"><%= currency.flag_emoji || '💱' %></span>
+            <div>
+              <h2><%= currency.name_fa %></h2>
+              <small><%= currency.code %></small>
+            </div>
+            <% if (currency.trend && currency.trend.sell) { %>
+              <span class="trend <%= currency.trend.sell.percent >= 0 ? 'trend--up' : 'trend--down' %>">
+                <%= currency.trend.sell.percent >= 0 ? '▲' : '▼' %> <%= fmt.formatNumber(Math.abs(currency.trend.sell.percent), { decimals: 2 }) %>٪
+              </span>
+            <% } %>
+          </header>
+          <div class="rate-card__body">
+            <div>
+              <span class="rate-card__label">فروش</span>
+              <span class="rate-card__price"><%= fmt.formatNumber(currency.sell_price) %></span>
+            </div>
+            <div>
+              <span class="rate-card__label">خرید</span>
+              <span class="rate-card__price rate-card__price--muted"><%= fmt.formatNumber(currency.buy_price) %></span>
+            </div>
+          </div>
+          <footer class="rate-card__foot">
+            <span class="unit">تومان</span>
+            <a class="link-arrow" href="/currencies/<%= currency.slug %>">نمودار</a>
+          </footer>
+        </article>
+      <% }); %>
+      <% if (featured.length === 0) { %>
+        <div class="empty-state empty-state--card"><p>هنوز نرخی ثبت نشده است.</p></div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<% if (announcements.length) { %>
+  <section class="container announcements">
+    <% announcements.forEach((item) => { %>
+      <article class="announcement announcement--<%= item.level %>">
+        <h3><%= item.title %></h3>
+        <% if (item.body) { %><p><%= item.body %></p><% } %>
+      </article>
+    <% }); %>
+  </section>
+<% } %>
+
+<section class="section" id="rates">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="section__eyebrow">نرخ ارز</span>
+        <h2 class="section__title">جدول نرخ اعلامی ارزها</h2>
+        <p class="section__lead">نرخ خرید، فروش و حواله ارزهای پرکاربرد بر حسب تومان.</p>
+      </div>
+      <a class="btn btn--ghost" href="/currencies">مشاهده صفحه کامل</a>
+    </div>
+    <%- include('../partials/currency-table', { currencies }) %>
+  </div>
+</section>
+
+<section class="section section--muted" id="coins">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="section__eyebrow">بازار سکه</span>
+        <h2 class="section__title">قیمت سکه‌های بازار ایران</h2>
+        <p class="section__lead">قیمت خرید و فروش انواع سکه بر اساس نرخ اعلامی صرافی.</p>
+      </div>
+      <a class="btn btn--ghost" href="/coins">همه سکه‌ها</a>
+    </div>
+    <%- include('../partials/coin-grid', { coins }) %>
+  </div>
+</section>
+
+<section class="section" id="calculator">
+  <div class="container calc-layout">
+    <div class="calc-intro">
+      <span class="section__eyebrow">ابزار</span>
+      <h2 class="section__title">ماشین حساب تبدیل ارز</h2>
+      <p class="section__lead">
+        مبلغ مورد نظر خود را وارد کنید تا بر اساس نرخ‌های اعلامی صرافی، معادل آن محاسبه شود.
+      </p>
+      <ul class="check-list">
+        <li>پشتیبانی از نرخ خرید، فروش و حواله</li>
+        <li>نمایش نرخ استفاده‌شده و زمان بروزرسانی</li>
+        <li>محاسبه سریع بدون نیاز به ثبت‌نام</li>
+      </ul>
+      <p class="note note--inline">
+        نتیجه محاسبه بر پایه نرخ‌های نمایش‌داده‌شده است و قیمت نهایی معامله محسوب نمی‌شود.
+      </p>
+    </div>
+    <div class="calc-card">
+      <%- include('../partials/calculator-form', { options, form: { from: 'USD', to: 'IRT', amount: '', rate_type: 'sell' }, compact: true }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container features">
+    <article class="feature">
+      <svg class="icon icon--lg" aria-hidden="true"><use href="#shield"></use></svg>
+      <h3>شفافیت کامل</h3>
+      <p>همه نرخ‌ها به همراه زمان دقیق بروزرسانی و تاریخچه تغییرات نمایش داده می‌شود.</p>
+    </article>
+    <article class="feature">
+      <svg class="icon icon--lg" aria-hidden="true"><use href="#chart"></use></svg>
+      <h3>تاریخچه نرخ</h3>
+      <p>روند تغییر نرخ هر ارز و سکه را در بازه‌های روزانه، هفتگی و ماهانه دنبال کنید.</p>
+    </article>
+    <article class="feature">
+      <svg class="icon icon--lg" aria-hidden="true"><use href="#headset"></use></svg>
+      <h3>مشاوره کارشناسان</h3>
+      <p>کارشناسان ما در ساعات کاری پاسخگوی پرسش‌های شما درباره نرخ‌ها هستند.</p>
+    </article>
+  </div>
+</section>
+
+<% if (faqs.length) { %>
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="section__eyebrow">راهنما</span>
+          <h2 class="section__title">پرسش‌های متداول</h2>
+        </div>
+        <a class="btn btn--ghost" href="/faq">همه پرسش‌ها</a>
+      </div>
+      <div class="faq-list">
+        <% faqs.forEach((faq) => { %>
+          <details class="faq-item">
+            <summary><%= faq.question %></summary>
+            <p><%= faq.answer %></p>
+          </details>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+<% } %>
+
+<section class="cta">
+  <div class="container cta__inner">
+    <div>
+      <h2>برای دریافت نرخ نهایی با ما تماس بگیرید</h2>
+      <p>کارشناسان صرافی میرداماد در ساعات کاری آماده پاسخگویی هستند.</p>
+    </div>
+    <div class="cta__actions">
+      <a class="btn btn--primary" href="/contact">اطلاعات تماس</a>
+      <a class="btn btn--outline-light" href="/guide">راهنمای خرید و فروش</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer', { pageScripts: ['/static/js/calculator.js'] }) %>

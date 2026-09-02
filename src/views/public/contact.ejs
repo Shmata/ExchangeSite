@@ -1,0 +1,63 @@
+<%- include('../partials/head') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="/">خانه</a><span aria-hidden="true">/</span><span>تماس با ما</span>
+    </nav>
+    <h1>تماس با صرافی میرداماد</h1>
+    <p>برای دریافت نرخ نهایی یا مشاوره، در ساعات کاری با ما در ارتباط باشید.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <article class="contact-card">
+      <h2>اطلاعات تماس</h2>
+      <ul class="contact-list">
+        <% if (settings.address) { %>
+          <li><span class="contact-list__label">نشانی</span><span class="pre-line"><%= settings.address %></span></li>
+        <% } %>
+        <% if (settings.phone_primary) { %>
+          <li><span class="contact-list__label">تلفن</span><span><%= settings.phone_primary %></span></li>
+        <% } %>
+        <% if (settings.phone_secondary) { %>
+          <li><span class="contact-list__label">تلفن دوم</span><span><%= settings.phone_secondary %></span></li>
+        <% } %>
+        <% if (settings.mobile) { %>
+          <li><span class="contact-list__label">همراه</span><span><%= settings.mobile %></span></li>
+        <% } %>
+        <% if (settings.email) { %>
+          <li><span class="contact-list__label">ایمیل</span><span><%= settings.email %></span></li>
+        <% } %>
+      </ul>
+
+      <% if (settings.map_url) { %>
+        <a class="btn btn--outline btn--sm" href="<%= settings.map_url %>" target="_blank" rel="noopener nofollow">مشاهده روی نقشه</a>
+      <% } %>
+    </article>
+
+    <article class="contact-card">
+      <h2>ساعات کاری</h2>
+      <p class="pre-line"><%= settings.working_hours %></p>
+      <h2>درباره ما</h2>
+      <p class="pre-line"><%= settings.about_text %></p>
+    </article>
+
+    <article class="contact-card contact-card--notices">
+      <h2>اطلاعیه‌ها</h2>
+      <% if (announcements.length) { %>
+        <% announcements.forEach((item) => { %>
+          <div class="announcement announcement--<%= item.level %>">
+            <h3><%= item.title %></h3>
+            <% if (item.body) { %><p class="pre-line"><%= item.body %></p><% } %>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="empty-state"><p>اطلاعیه فعالی وجود ندارد.</p></div>
+      <% } %>
+    </article>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

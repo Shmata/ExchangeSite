@@ -1,0 +1,93 @@
+<%- include('../partials/head') %>
+
+<section class="page-head page-head--detail">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="/">خانه</a><span aria-hidden="true">/</span>
+      <a href="/currencies">نرخ ارز</a><span aria-hidden="true">/</span>
+      <span><%= currency.name_fa %></span>
+    </nav>
+    <div class="detail-head">
+      <span class="flag flag--lg" aria-hidden="true"><%= currency.flag_emoji || '💱' %></span>
+      <div>
+        <h1><%= currency.name_fa %> <span class="code-chip"><%= currency.code %></span></h1>
+        <p><%= currency.name_en %><%= currency.country_fa ? ' — ' + currency.country_fa : '' %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="price-summary">
+      <article class="price-summary__item">
+        <span>نرخ خرید</span>
+        <strong><%= fmt.formatNumber(currency.buy_price) %></strong>
+        <small><%= currency.unit_label %></small>
+      </article>
+      <article class="price-summary__item price-summary__item--accent">
+        <span>نرخ فروش</span>
+        <strong><%= fmt.formatNumber(currency.sell_price) %></strong>
+        <small><%= currency.unit_label %></small>
+      </article>
+      <article class="price-summary__item">
+        <span>نرخ حواله</span>
+        <strong><%= currency.transfer_price ? fmt.formatNumber(currency.transfer_price) : '—' %></strong>
+        <small><%= currency.unit_label %></small>
+      </article>
+      <article class="price-summary__item price-summary__item--meta">
+        <span>آخرین بروزرسانی</span>
+        <strong><%= fmt.formatJalaliDateTime(currency.rates_updated_at) %></strong>
+        <small><%= fmt.formatRelative(currency.rates_updated_at) %></small>
+      </article>
+    </div>
+
+    <% if (currency.description) { %>
+      <p class="detail-description"><%= currency.description %></p>
+    <% } %>
+
+    <%- include('../partials/price-chart', {
+      basePath: '/currencies/' + currency.slug,
+      unit: currency.unit_label,
+      series,
+      hasData,
+      range,
+      ranges,
+      priceTypeLabels
+    }) %>
+
+    <section class="history-table-block">
+      <h2 class="section__title">آخرین رکوردهای ثبت‌شده</h2>
+      <% if (records.length) { %>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="تاریخچه نرخ">
+          <table class="rate-table rate-table--compact">
+            <thead>
+              <tr>
+                <th scope="col">تاریخ و ساعت</th>
+                <th scope="col">نوع نرخ</th>
+                <th scope="col">مبلغ (<%= currency.unit_label %>)</th>
+                <th scope="col">توضیح</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% records.forEach((record) => { %>
+                <tr>
+                  <td data-label="تاریخ"><%= fmt.formatJalaliDateTime(record.recorded_at) %></td>
+                  <td data-label="نوع نرخ"><span class="type-chip type-chip--<%= record.price_type %>"><%= priceTypeLabels[record.price_type] %></span></td>
+                  <td data-label="مبلغ" class="num"><%= fmt.formatNumber(record.price) %></td>
+                  <td data-label="توضیح"><%= record.note || '—' %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state"><p>رکوردی برای این بازه ثبت نشده است.</p></div>
+      <% } %>
+    </section>
+
+    <p class="note"><%= settings.rates_disclaimer %></p>
+  </div>
+</section>
+
+<%- include('../partials/footer', { pageScripts: ['/vendor/chart.js/chart.umd.min.js', '/static/js/price-chart.js'] }) %>

@@ -1,0 +1,10 @@
+<% if (flashes && flashes.length) { %>
+  <div class="flash-stack" role="status" aria-live="polite">
+    <% flashes.forEach((flash) => { %>
+      <div class="flash flash--<%= ['success','error','warning','info'].includes(flash.type) ? flash.type : 'info' %>">
+        <span><%= flash.message %></span>
+        <button type="button" class="flash__close" data-flash-close aria-label="بستن پیام">×</button>
+      </div>
+    <% }); %>
+  </div>
+<% } %>

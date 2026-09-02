@@ -1,0 +1,94 @@
+<%- include('../partials/head') %>
+
+<section class="page-head page-head--detail">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="/">خانه</a><span aria-hidden="true">/</span>
+      <a href="/coins">نرخ سکه</a><span aria-hidden="true">/</span>
+      <span><%= coin.name_fa %></span>
+    </nav>
+    <div class="detail-head">
+      <% if (coin.image_path) { %>
+        <img class="detail-head__img" src="<%= coin.image_path %>" alt="<%= coin.name_fa %>" width="64" height="64">
+      <% } else { %>
+        <span class="coin-card__badge" aria-hidden="true">
+          <svg class="icon icon--lg"><use href="#coin"></use></svg>
+        </span>
+      <% } %>
+      <div>
+        <h1><%= coin.name_fa %></h1>
+        <% if (coin.name_en) { %><p><%= coin.name_en %></p><% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="price-summary price-summary--pair">
+      <article class="price-summary__item">
+        <span>قیمت خرید</span>
+        <strong><%= fmt.formatNumber(coin.buy_price) %></strong>
+        <small><%= coin.unit_label %></small>
+      </article>
+      <article class="price-summary__item price-summary__item--accent">
+        <span>قیمت فروش</span>
+        <strong><%= fmt.formatNumber(coin.sell_price) %></strong>
+        <small><%= coin.unit_label %></small>
+      </article>
+      <article class="price-summary__item price-summary__item--meta">
+        <span>آخرین بروزرسانی</span>
+        <strong><%= fmt.formatJalaliDateTime(coin.rates_updated_at) %></strong>
+        <small><%= fmt.formatRelative(coin.rates_updated_at) %></small>
+      </article>
+    </div>
+
+    <% if (coin.description) { %>
+      <p class="detail-description"><%= coin.description %></p>
+    <% } %>
+
+    <%- include('../partials/price-chart', {
+      basePath: '/coins/' + coin.slug,
+      unit: coin.unit_label,
+      series,
+      hasData,
+      range,
+      ranges,
+      priceTypeLabels
+    }) %>
+
+    <section class="history-table-block">
+      <h2 class="section__title">آخرین رکوردهای ثبت‌شده</h2>
+      <% if (records.length) { %>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="تاریخچه قیمت سکه">
+          <table class="rate-table rate-table--compact">
+            <thead>
+              <tr>
+                <th scope="col">تاریخ و ساعت</th>
+                <th scope="col">نوع نرخ</th>
+                <th scope="col">مبلغ (<%= coin.unit_label %>)</th>
+                <th scope="col">توضیح</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% records.forEach((record) => { %>
+                <tr>
+                  <td data-label="تاریخ"><%= fmt.formatJalaliDateTime(record.recorded_at) %></td>
+                  <td data-label="نوع نرخ"><span class="type-chip type-chip--<%= record.price_type %>"><%= priceTypeLabels[record.price_type] %></span></td>
+                  <td data-label="مبلغ" class="num"><%= fmt.formatNumber(record.price) %></td>
+                  <td data-label="توضیح"><%= record.note || '—' %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state"><p>رکوردی برای این بازه ثبت نشده است.</p></div>
+      <% } %>
+    </section>
+
+    <p class="note"><%= settings.rates_disclaimer %></p>
+  </div>
+</section>
+
+<%- include('../partials/footer', { pageScripts: ['/vendor/chart.js/chart.umd.min.js', '/static/js/price-chart.js'] }) %>

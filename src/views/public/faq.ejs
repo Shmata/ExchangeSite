@@ -1,0 +1,30 @@
+<%- include('../partials/head') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="/">خانه</a><span aria-hidden="true">/</span><span>پرسش‌های متداول</span>
+    </nav>
+    <h1>پرسش‌های متداول</h1>
+    <p>پاسخ پرسش‌های پرتکرار مشتریان درباره نرخ‌ها و خدمات اطلاع‌رسانی صرافی میرداماد.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container--narrow">
+    <% if (faqs.length) { %>
+      <div class="faq-list">
+        <% faqs.forEach((faq) => { %>
+          <details class="faq-item">
+            <summary><%= faq.question %></summary>
+            <p><%= faq.answer %></p>
+          </details>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state empty-state--wide"><p>هنوز پرسشی ثبت نشده است.</p></div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

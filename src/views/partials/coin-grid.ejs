@@ -1,0 +1,43 @@
+<div class="coin-grid">
+  <% coins.forEach((coin) => { %>
+    <article class="coin-card">
+      <div class="coin-card__head">
+        <% if (coin.image_path) { %>
+          <img class="coin-card__img" src="<%= coin.image_path %>" alt="<%= coin.name_fa %>" width="56" height="56" loading="lazy">
+        <% } else { %>
+          <span class="coin-card__badge" aria-hidden="true">
+            <svg class="icon icon--lg"><use href="#coin"></use></svg>
+          </span>
+        <% } %>
+        <div>
+          <h3 class="coin-card__title"><a href="/coins/<%= coin.slug %>"><%= coin.name_fa %></a></h3>
+          <% if (coin.description) { %><p class="coin-card__desc"><%= coin.description %></p><% } %>
+        </div>
+      </div>
+
+      <dl class="coin-card__prices">
+        <div>
+          <dt>خرید</dt>
+          <dd><%= fmt.formatNumber(coin.buy_price) %> <span class="unit"><%= coin.unit_label %></span></dd>
+        </div>
+        <div>
+          <dt>فروش</dt>
+          <dd class="is-strong"><%= fmt.formatNumber(coin.sell_price) %> <span class="unit"><%= coin.unit_label %></span></dd>
+        </div>
+      </dl>
+
+      <footer class="coin-card__foot">
+        <time datetime="<%= coin.rates_updated_at %>" title="<%= fmt.formatJalaliDateTime(coin.rates_updated_at) %>">
+          بروزرسانی: <%= fmt.formatRelative(coin.rates_updated_at) %>
+        </time>
+        <a class="link-arrow" href="/coins/<%= coin.slug %>">تاریخچه قیمت</a>
+      </footer>
+    </article>
+  <% }); %>
+
+  <% if (coins.length === 0) { %>
+    <div class="empty-state empty-state--wide">
+      <p>هنوز قیمتی برای سکه ثبت نشده است.</p>
+    </div>
+  <% } %>
+</div>

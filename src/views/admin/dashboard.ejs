@@ -1,0 +1,116 @@
+<%- include('partials/head') %>
+
+<div class="stat-grid">
+  <article class="stat-card">
+    <span class="stat-card__label">ارزهای ثبت‌شده</span>
+    <strong class="stat-card__value"><%= fmt.formatNumber(currencyStats.total) %></strong>
+    <small><%= fmt.formatNumber(currencyStats.active || 0) %> ارز فعال</small>
+  </article>
+  <article class="stat-card">
+    <span class="stat-card__label">سکه‌های ثبت‌شده</span>
+    <strong class="stat-card__value"><%= fmt.formatNumber(coinStats.total) %></strong>
+    <small><%= fmt.formatNumber(coinStats.active || 0) %> سکه فعال</small>
+  </article>
+  <article class="stat-card">
+    <span class="stat-card__label">رکوردهای تاریخچه ارز</span>
+    <strong class="stat-card__value"><%= fmt.formatNumber(historyCounts.currency) %></strong>
+    <small>رکورد ثبت‌شده</small>
+  </article>
+  <article class="stat-card">
+    <span class="stat-card__label">رکوردهای تاریخچه سکه</span>
+    <strong class="stat-card__value"><%= fmt.formatNumber(historyCounts.coin) %></strong>
+    <small><%= fmt.formatNumber(userCount) %> کاربر مدیریت</small>
+  </article>
+</div>
+
+<div class="panel-grid">
+  <section class="panel">
+    <header class="panel__head">
+      <h2>آخرین بروزرسانی نرخ ارزها</h2>
+      <a class="btn btn--ghost btn--sm" href="/admin/currencies">مدیریت ارزها</a>
+    </header>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">ارز</th>
+            <th scope="col">خرید</th>
+            <th scope="col">فروش</th>
+            <th scope="col">بروزرسانی</th>
+            <th scope="col">وضعیت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentCurrencies.forEach((currency) => { %>
+            <tr>
+              <td data-label="ارز"><%= currency.flag_emoji %> <%= currency.name_fa %> <span class="code-chip"><%= currency.code %></span></td>
+              <td data-label="خرید" class="num"><%= fmt.formatNumber(currency.buy_price) %></td>
+              <td data-label="فروش" class="num"><%= fmt.formatNumber(currency.sell_price) %></td>
+              <td data-label="بروزرسانی"><%= fmt.formatRelative(currency.rates_updated_at) %></td>
+              <td data-label="وضعیت">
+                <span class="status <%= currency.is_active ? 'status--on' : 'status--off' %>">
+                  <%= currency.is_active ? 'منتشرشده' : 'پنهان' %>
+                </span>
+              </td>
+            </tr>
+          <% }); %>
+          <% if (!recentCurrencies.length) { %>
+            <tr><td colspan="5" class="empty-cell">هنوز ارزی ثبت نشده است.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <header class="panel__head">
+      <h2>سکه‌ها</h2>
+      <a class="btn btn--ghost btn--sm" href="/admin/coins">مدیریت سکه‌ها</a>
+    </header>
+    <ul class="mini-list">
+      <% recentCoins.forEach((coin) => { %>
+        <li>
+          <span><%= coin.name_fa %></span>
+          <span class="num"><%= fmt.formatNumber(coin.sell_price) %> <small>تومان</small></span>
+        </li>
+      <% }); %>
+      <% if (!recentCoins.length) { %><li class="empty-cell">سکه‌ای ثبت نشده است.</li><% } %>
+    </ul>
+  </section>
+
+  <section class="panel panel--wide">
+    <header class="panel__head">
+      <h2>آخرین رکوردهای تاریخچه ارز</h2>
+      <a class="btn btn--ghost btn--sm" href="/admin/history">مدیریت تاریخچه</a>
+    </header>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">ارز</th>
+            <th scope="col">نوع</th>
+            <th scope="col">مبلغ</th>
+            <th scope="col">تاریخ ثبت</th>
+            <th scope="col">ثبت‌کننده</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentHistory.forEach((record) => { %>
+            <tr>
+              <td data-label="ارز"><%= record.parent_name %></td>
+              <td data-label="نوع"><span class="type-chip type-chip--<%= record.price_type %>"><%= record.price_type === 'buy' ? 'خرید' : (record.price_type === 'sell' ? 'فروش' : 'حواله') %></span></td>
+              <td data-label="مبلغ" class="num"><%= fmt.formatNumber(record.price) %></td>
+              <td data-label="تاریخ"><%= fmt.formatJalaliDateTime(record.recorded_at) %></td>
+              <td data-label="ثبت‌کننده"><%= record.created_by_name || 'سیستم' %></td>
+            </tr>
+          <% }); %>
+          <% if (!recentHistory.length) { %>
+            <tr><td colspan="5" class="empty-cell">رکوردی ثبت نشده است.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,34 @@
+<%- include('../partials/head') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="/">خانه</a><span aria-hidden="true">/</span><span>راهنما</span>
+    </nav>
+    <h1>راهنمای خرید و فروش</h1>
+    <p>پیش از مراجعه، مراحل زیر را مطالعه کنید تا فرآیند سریع‌تر انجام شود.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container guide-grid">
+    <article class="guide-card">
+      <span class="guide-card__badge">۱</span>
+      <h2>راهنمای خرید</h2>
+      <p class="pre-line"><%= settings.buy_instructions %></p>
+    </article>
+    <article class="guide-card">
+      <span class="guide-card__badge">۲</span>
+      <h2>راهنمای فروش</h2>
+      <p class="pre-line"><%= settings.sell_instructions %></p>
+    </article>
+    <article class="guide-card guide-card--muted">
+      <span class="guide-card__badge">!</span>
+      <h2>نکته مهم</h2>
+      <p><%= settings.rates_disclaimer %></p>
+      <p>این وب‌سایت صرفاً اطلاع‌رسانی نرخ انجام می‌دهد و هیچ‌گونه تراکنش مالی، پرداخت آنلاین یا انتقال وجه در آن انجام نمی‌شود.</p>
+    </article>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

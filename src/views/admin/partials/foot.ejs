@@ -1,0 +1,19 @@
+    </main>
+  </div>
+</div>
+
+<div class="confirm-backdrop" data-confirm-backdrop hidden>
+  <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">تأیید عملیات</h2>
+    <p data-confirm-message>آیا از انجام این عملیات مطمئن هستید؟</p>
+    <div class="confirm-dialog__actions">
+      <button type="button" class="btn btn--ghost" data-confirm-cancel>انصراف</button>
+      <button type="button" class="btn btn--danger" data-confirm-accept>تأیید و ادامه</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/admin.js" defer></script>
+<% (typeof pageScripts !== 'undefined' ? pageScripts : []).forEach((src) => { %><script src="<%= src %>" defer></script><% }); %>
+</body>
+</html>

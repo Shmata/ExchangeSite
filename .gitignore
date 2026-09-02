@@ -1,0 +1,12 @@
+node_modules/
+data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+.env
+public/uploads/*
+!public/uploads/.gitkeep
+npm-debug.log*
+.DS_Store
+Thumbs.db

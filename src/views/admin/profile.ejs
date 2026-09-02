@@ -1,0 +1,44 @@
+<%- include('partials/head') %>
+
+<div class="split-layout">
+  <section class="panel">
+    <header class="panel__head"><h2>اطلاعات حساب</h2></header>
+    <ul class="mini-list">
+      <li><span>نام کاربری</span><span dir="ltr"><%= currentUser.username %></span></li>
+      <li><span>نام نمایشی</span><span><%= currentUser.display_name %></span></li>
+      <li><span>نقش</span><span><%= currentUser.role === 'admin' ? 'مدیر کل' : 'کارشناس' %></span></li>
+      <li><span>آخرین ورود</span><span><%= currentUser.last_login_at ? fmt.formatJalaliDateTime(currentUser.last_login_at) : '—' %></span></li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <header class="panel__head"><h2>تغییر رمز عبور</h2></header>
+    <form class="form-panel" method="post" action="/admin/profile/password" autocomplete="off" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="field field--block">
+        <label for="current_password">رمز فعلی <span class="req">*</span></label>
+        <input type="password" id="current_password" name="current_password" dir="ltr" required autocomplete="current-password">
+        <% if (errors.current_password) { %><p class="field__error"><%= errors.current_password %></p><% } %>
+      </div>
+
+      <div class="field field--block">
+        <label for="new_password">رمز جدید <span class="req">*</span></label>
+        <input type="password" id="new_password" name="new_password" dir="ltr" required minlength="10" autocomplete="new-password">
+        <% if (errors.new_password) { %><p class="field__error"><%= errors.new_password %></p><% } %>
+      </div>
+
+      <div class="field field--block">
+        <label for="confirm_password">تکرار رمز جدید <span class="req">*</span></label>
+        <input type="password" id="confirm_password" name="confirm_password" dir="ltr" required minlength="10" autocomplete="new-password">
+        <% if (errors.confirm_password) { %><p class="field__error"><%= errors.confirm_password %></p><% } %>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">تغییر رمز</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<%- include('partials/foot') %>

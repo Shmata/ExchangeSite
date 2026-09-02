@@ -1,0 +1,90 @@
+<%- include('../partials/head') %>
+
+<div class="split-layout">
+  <section class="panel">
+    <header class="panel__head"><h2>کاربران پنل مدیریت</h2></header>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">نام کاربری</th>
+            <th scope="col">نام نمایشی</th>
+            <th scope="col">نقش</th>
+            <th scope="col">آخرین ورود</th>
+            <th scope="col">وضعیت</th>
+            <th scope="col">عملیات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach((user) => { %>
+            <tr>
+              <td data-label="نام کاربری" dir="ltr"><%= user.username %></td>
+              <td data-label="نام نمایشی"><%= user.display_name %></td>
+              <td data-label="نقش"><%= user.role === 'admin' ? 'مدیر کل' : 'کارشناس' %></td>
+              <td data-label="آخرین ورود"><%= user.last_login_at ? fmt.formatJalaliDateTime(user.last_login_at) : 'بدون ورود' %></td>
+              <td data-label="وضعیت">
+                <span class="status <%= user.is_active ? 'status--on' : 'status--off' %>"><%= user.is_active ? 'فعال' : 'غیرفعال' %></span>
+              </td>
+              <td data-label="عملیات">
+                <div class="row-actions">
+                  <a class="btn btn--ghost btn--xs" href="/admin/users/<%= user.id %>/edit">ویرایش</a>
+                  <% if (user.id !== currentUser.id) { %>
+                    <form method="post" action="/admin/users/<%= user.id %>/delete" data-confirm="کاربر «<%= user.display_name %>» حذف شود؟">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <button class="btn btn--danger btn--xs" type="submit">حذف</button>
+                    </form>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <header class="panel__head"><h2>افزودن کاربر</h2></header>
+    <form class="form-panel" method="post" action="/admin/users" autocomplete="off" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="field field--block">
+        <label for="username">نام کاربری <span class="req">*</span></label>
+        <input type="text" id="username" name="username" value="<%= values.username %>" dir="ltr" required maxlength="64">
+        <% if (errors.username) { %><p class="field__error"><%= errors.username %></p><% } %>
+      </div>
+
+      <div class="field field--block">
+        <label for="display_name">نام نمایشی <span class="req">*</span></label>
+        <input type="text" id="display_name" name="display_name" value="<%= values.display_name %>" required maxlength="80">
+        <% if (errors.display_name) { %><p class="field__error"><%= errors.display_name %></p><% } %>
+      </div>
+
+      <div class="field field--block">
+        <label for="password">رمز عبور <span class="req">*</span></label>
+        <input type="password" id="password" name="password" dir="ltr" required minlength="10" autocomplete="new-password">
+        <% if (errors.password) { %><p class="field__error"><%= errors.password %></p><% } %>
+        <p class="field__hint">حداقل ۱۰ کاراکتر؛ ترکیبی از حروف، عدد و نماد توصیه می‌شود.</p>
+      </div>
+
+      <div class="field field--block">
+        <label for="role">نقش</label>
+        <select id="role" name="role">
+          <option value="editor" <%= values.role === 'editor' ? 'selected' : '' %>>کارشناس (مدیریت نرخ‌ها و محتوا)</option>
+          <option value="admin" <%= values.role === 'admin' ? 'selected' : '' %>>مدیر کل (دسترسی کامل)</option>
+        </select>
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="is_active" value="1" <%= values.is_active && values.is_active !== '0' ? 'checked' : '' %>>
+        <span>حساب فعال باشد</span>
+      </label>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">ایجاد کاربر</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<%- include('../partials/foot') %>

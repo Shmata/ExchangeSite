@@ -1,0 +1,12 @@
+<%- include('../partials/head') %>
+
+<section class="section error-page">
+  <div class="container container--narrow">
+    <p class="error-page__code"><%= fmt.toPersianDigits(status) %></p>
+    <h1><%= status === 404 ? 'صفحه پیدا نشد' : 'خطایی رخ داد' %></h1>
+    <p><%= message %></p>
+    <a class="btn btn--primary" href="/">بازگشت به صفحه اصلی</a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

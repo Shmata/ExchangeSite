@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ورود به پنل مدیریت | صرافی میرداماد</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/fonts.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin admin--login">
+  <main class="login">
+    <div class="login__card">
+      <div class="login__brand">
+        <span class="brand__mark" aria-hidden="true">م</span>
+        <div>
+          <strong>پنل مدیریت</strong>
+          <small>صرافی میرداماد</small>
+        </div>
+      </div>
+
+      <h1 class="login__title">ورود مدیران</h1>
+      <p class="login__lead">برای مدیریت نرخ ارز و سکه وارد شوید.</p>
+
+      <% if (error) { %>
+        <div class="alert alert--error" role="alert"><%= error %></div>
+      <% } %>
+
+      <form method="post" action="/admin/login" autocomplete="off" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= next %>">
+
+        <div class="field field--block">
+          <label for="username">نام کاربری</label>
+          <input type="text" id="username" name="username" value="<%= username %>" required autofocus dir="ltr">
+        </div>
+
+        <div class="field field--block">
+          <label for="password">رمز عبور</label>
+          <input type="password" id="password" name="password" required dir="ltr">
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">ورود</button>
+      </form>
+
+      <p class="login__note">
+        دسترسی به این بخش فقط برای کاربران مجاز است. تلاش‌های ناموفق ثبت و محدود می‌شود.
+      </p>
+      <a class="login__back" href="/">بازگشت به سایت</a>
+    </div>
+  </main>
+</body>
+</html>

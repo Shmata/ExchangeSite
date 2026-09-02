@@ -1,0 +1,115 @@
+<section class="rate-table-block" data-rate-table-block>
+  <div class="table-toolbar">
+    <div class="field field--search">
+      <label class="sr-only" for="currency-search">جستجوی ارز</label>
+      <svg class="icon field__icon" aria-hidden="true"><use href="#search"></use></svg>
+      <input type="search" id="currency-search" data-table-search placeholder="جستجو بر اساس نام یا کد ارز (مثلاً دلار یا USD)" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label class="sr-only" for="currency-filter">فیلتر ارز</label>
+      <select id="currency-filter" data-table-filter>
+        <option value="">همه ارزها</option>
+        <% currencies.forEach((currency) => { %>
+          <option value="<%= currency.code %>"><%= currency.name_fa %> (<%= currency.code %>)</option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="sr-only" for="currency-sort">مرتب‌سازی</label>
+      <select id="currency-sort" data-table-sort>
+        <option value="order:asc">ترتیب پیش‌فرض</option>
+        <option value="name:asc">نام (الفبا)</option>
+        <option value="sell:desc">بیشترین نرخ فروش</option>
+        <option value="sell:asc">کمترین نرخ فروش</option>
+        <option value="buy:desc">بیشترین نرخ خرید</option>
+        <option value="updated:desc">جدیدترین بروزرسانی</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="جدول نرخ ارزها">
+    <table class="rate-table" data-rate-table>
+      <caption class="sr-only">نرخ خرید، فروش و حواله ارزها بر حسب تومان</caption>
+      <thead>
+        <tr>
+          <th scope="col">ارز</th>
+          <th scope="col">کد</th>
+          <th scope="col">خرید <span class="th-unit">(تومان)</span></th>
+          <th scope="col">فروش <span class="th-unit">(تومان)</span></th>
+          <th scope="col">حواله <span class="th-unit">(تومان)</span></th>
+          <th scope="col">آخرین بروزرسانی</th>
+          <th scope="col"><span class="sr-only">تاریخچه</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% currencies.forEach((currency, index) => { %>
+          <tr data-row
+              data-code="<%= currency.code %>"
+              data-name="<%= currency.name_fa %> <%= currency.name_en %> <%= currency.code %>"
+              data-order="<%= index %>"
+              data-buy="<%= currency.buy_price %>"
+              data-sell="<%= currency.sell_price %>"
+              data-updated="<%= currency.rates_updated_at %>">
+            <td data-label="ارز">
+              <span class="currency-cell">
+                <% if (currency.flag_image) { %>
+                  <img class="flag flag--img" src="<%= currency.flag_image %>" alt="" width="28" height="20" loading="lazy">
+                <% } else { %>
+                  <span class="flag" aria-hidden="true"><%= currency.flag_emoji || '💱' %></span>
+                <% } %>
+                <span class="currency-cell__text">
+                  <a href="/currencies/<%= currency.slug %>"><%= currency.name_fa %></a>
+                  <small><%= currency.country_fa || currency.name_en %></small>
+                </span>
+              </span>
+            </td>
+            <td data-label="کد"><span class="code-chip"><%= currency.code %></span></td>
+            <td data-label="خرید" class="num">
+              <span class="price"><%= fmt.formatNumber(currency.buy_price) %></span>
+              <% if (currency.trend && currency.trend.buy) { %>
+                <span class="trend <%= currency.trend.buy.percent >= 0 ? 'trend--up' : 'trend--down' %>">
+                  <%= currency.trend.buy.percent >= 0 ? '▲' : '▼' %> <%= fmt.formatNumber(Math.abs(currency.trend.buy.percent), { decimals: 2 }) %>٪
+                </span>
+              <% } %>
+            </td>
+            <td data-label="فروش" class="num">
+              <span class="price price--strong"><%= fmt.formatNumber(currency.sell_price) %></span>
+              <% if (currency.trend && currency.trend.sell) { %>
+                <span class="trend <%= currency.trend.sell.percent >= 0 ? 'trend--up' : 'trend--down' %>">
+                  <%= currency.trend.sell.percent >= 0 ? '▲' : '▼' %> <%= fmt.formatNumber(Math.abs(currency.trend.sell.percent), { decimals: 2 }) %>٪
+                </span>
+              <% } %>
+            </td>
+            <td data-label="حواله" class="num">
+              <span class="price"><%= currency.transfer_price ? fmt.formatNumber(currency.transfer_price) : '—' %></span>
+            </td>
+            <td data-label="آخرین بروزرسانی">
+              <time datetime="<%= currency.rates_updated_at %>" title="<%= fmt.formatJalaliDateTime(currency.rates_updated_at) %>">
+                <%= fmt.formatRelative(currency.rates_updated_at) %>
+              </time>
+            </td>
+            <td data-label="تاریخچه">
+              <a class="btn btn--ghost btn--sm" href="/currencies/<%= currency.slug %>">
+                نمودار و تاریخچه
+              </a>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <% if (currencies.length === 0) { %>
+      <div class="empty-state">
+        <p>در حال حاضر نرخی برای نمایش ثبت نشده است.</p>
+      </div>
+    <% } %>
+  </div>
+
+  <p class="table-empty" data-table-empty hidden>ارزی با این مشخصات پیدا نشد.</p>
+  <p class="table-note">
+    همه نرخ‌ها بر حسب <strong>تومان</strong> و برای هر واحد ارز اعلام شده است.
+    نرخ‌ها اعلامی صرافی است و لحظه‌ای یا رسمی محسوب نمی‌شود.
+  </p>
+</section>

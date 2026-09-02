@@ -1,0 +1,44 @@
+<section class="chart-block">
+  <div class="chart-block__head">
+    <div>
+      <h2 class="section__title">نمودار تاریخچه قیمت</h2>
+      <p class="section__lead">بازه انتخابی: <strong><%= range.label %></strong></p>
+    </div>
+
+    <div class="range-tabs" role="group" aria-label="انتخاب بازه زمانی">
+      <% Object.entries(ranges).forEach(([key, value]) => { %>
+        <a class="range-tab <%= range.range === key ? 'is-active' : '' %>" href="<%= basePath %>?range=<%= key %>"><%= value.label %></a>
+      <% }); %>
+    </div>
+  </div>
+
+  <form class="range-form" method="get" action="<%= basePath %>">
+    <input type="hidden" name="range" value="custom">
+    <div class="field">
+      <label for="range-from">از تاریخ</label>
+      <input type="date" id="range-from" name="from" value="<%= (query.from || '') %>">
+    </div>
+    <div class="field">
+      <label for="range-to">تا تاریخ</label>
+      <input type="date" id="range-to" name="to" value="<%= (query.to || '') %>">
+    </div>
+    <button class="btn btn--outline btn--sm" type="submit">اعمال بازه دلخواه</button>
+    <p class="range-form__note">تاریخ‌ها میلادی وارد می‌شوند؛ نمایش نمودار و جدول به تقویم شمسی است.</p>
+  </form>
+
+  <% if (hasData) { %>
+    <div class="chart-canvas-wrap">
+      <canvas id="price-chart" height="360" aria-label="نمودار میله‌ای تاریخچه قیمت" role="img"></canvas>
+    </div>
+    <p class="chart-fallback sr-only">
+      برای مشاهده داده‌های عددی، جدول تاریخچه در ادامه صفحه در دسترس است.
+    </p>
+    <script type="application/json" id="chart-config"><%- jsonScript({ series, labels: priceTypeLabels, unit }) %></script>
+  <% } else { %>
+    <div class="empty-state empty-state--wide">
+      <svg class="icon icon--xl" aria-hidden="true"><use href="#chart"></use></svg>
+      <p>برای این بازه زمانی داده‌ای ثبت نشده است.</p>
+      <p class="empty-state__hint">بازه دیگری را انتخاب کنید یا بعداً دوباره سر بزنید.</p>
+    </div>
+  <% } %>
+</section>

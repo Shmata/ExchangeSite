@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر">
+      <a href="/">خانه</a><span aria-hidden="true">/</span><span>ماشین حساب</span>
+    </nav>
+    <h1>ماشین حساب تبدیل ارز</h1>
+    <p>مبلغ و ارزهای مبدأ و مقصد را انتخاب کنید تا معادل آن بر اساس نرخ‌های اعلامی محاسبه شود.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container calc-layout calc-layout--page">
+    <div class="calc-card">
+      <%- include('../partials/calculator-form', { options, form }) %>
+    </div>
+
+    <div class="calc-side">
+      <% if (result) { %>
+        <% if (result.ok) { %>
+          <article class="result-card">
+            <h2>نتیجه محاسبه</h2>
+            <p class="result-card__value">
+              <%= fmt.formatNumber(result.result, { decimals: result.decimals }) %>
+              <span><%= result.to.code === 'IRT' ? 'تومان' : result.to.name_fa %></span>
+            </p>
+            <ul class="result-card__meta">
+              <li>مبلغ ورودی: <strong><%= fmt.formatNumber(result.amount, { decimals: 4 }) %> <%= result.from.name_fa %></strong></li>
+              <li>نوع نرخ: <strong><%= result.rateType === 'buy' ? 'خرید' : (result.rateType === 'sell' ? 'فروش' : 'حواله') %></strong></li>
+              <li>نرخ استفاده‌شده: <strong>۱ <%= result.from.code %> = <%= fmt.formatNumber(result.unitRate, { decimals: result.decimals }) %> <%= result.to.code === 'IRT' ? 'تومان' : result.to.code %></strong></li>
+              <li>آخرین بروزرسانی نرخ: <strong><%= fmt.formatJalaliDateTime(result.updatedAt) %></strong></li>
+            </ul>
+            <p class="note note--small">این محاسبه بر پایه نرخ‌های اعلامی است و قیمت نهایی معامله محسوب نمی‌شود.</p>
+          </article>
+        <% } else { %>
+          <div class="alert alert--error"><%= result.message %></div>
+        <% } %>
+      <% } else { %>
+        <article class="result-card result-card--empty">
+          <h2>راهنمای استفاده</h2>
+          <ul class="check-list">
+            <li>مبلغ را با اعداد فارسی یا انگلیسی وارد کنید.</li>
+            <li>برای تبدیل به ریال ایران، گزینه «تومان ایران» را انتخاب کنید.</li>
+            <li>نوع نرخ (خرید، فروش یا حواله) را متناسب با معامله انتخاب کنید.</li>
+          </ul>
+        </article>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer', { pageScripts: ['/static/js/calculator.js'] }) %>

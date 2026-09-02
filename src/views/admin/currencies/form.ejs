@@ -1,0 +1,125 @@
+<%- include('../partials/head') %>
+
+<form class="panel form-panel" method="post"
+      action="<%= currency ? '/admin/currencies/' + currency.id : '/admin/currencies' %>"
+      enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <% if (Object.keys(errors).length) { %>
+    <div class="alert alert--error">لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید.</div>
+  <% } %>
+
+  <div class="form-grid">
+    <div class="field field--block">
+      <label for="name_fa">نام فارسی <span class="req">*</span></label>
+      <input type="text" id="name_fa" name="name_fa" value="<%= values.name_fa %>" required maxlength="80">
+      <% if (errors.name_fa) { %><p class="field__error"><%= errors.name_fa %></p><% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="name_en">نام انگلیسی <span class="req">*</span></label>
+      <input type="text" id="name_en" name="name_en" value="<%= values.name_en %>" dir="ltr" required maxlength="80">
+      <% if (errors.name_en) { %><p class="field__error"><%= errors.name_en %></p><% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="code">کد ارز <span class="req">*</span></label>
+      <input type="text" id="code" name="code" value="<%= values.code %>" dir="ltr" required maxlength="8" placeholder="USD">
+      <% if (errors.code) { %><p class="field__error"><%= errors.code %></p><% } %>
+      <p class="field__hint">فقط حروف انگلیسی، مانند USD یا AED.</p>
+    </div>
+
+    <div class="field field--block">
+      <label for="slug">نشانی اینترنتی (slug)</label>
+      <input type="text" id="slug" name="slug" value="<%= values.slug || '' %>" dir="ltr" maxlength="80" placeholder="us-dollar">
+      <p class="field__hint">در صورت خالی بودن، به‌صورت خودکار ساخته می‌شود.</p>
+    </div>
+
+    <div class="field field--block">
+      <label for="symbol">نماد</label>
+      <input type="text" id="symbol" name="symbol" value="<%= values.symbol || '' %>" maxlength="8" placeholder="$">
+    </div>
+
+    <div class="field field--block">
+      <label for="country_fa">کشور / منطقه</label>
+      <input type="text" id="country_fa" name="country_fa" value="<%= values.country_fa || '' %>" maxlength="80" placeholder="ایالات متحده">
+    </div>
+
+    <div class="field field--block">
+      <label for="flag_emoji">پرچم (اموجی)</label>
+      <input type="text" id="flag_emoji" name="flag_emoji" value="<%= values.flag_emoji || '' %>" maxlength="16" placeholder="🇺🇸">
+      <p class="field__hint">در صورت آپلود تصویر پرچم، تصویر اولویت دارد.</p>
+    </div>
+
+    <div class="field field--block">
+      <label for="flag_image_file">تصویر پرچم</label>
+      <input type="file" id="flag_image_file" name="flag_image_file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+      <% if (currency && currency.flag_image) { %>
+        <div class="file-preview">
+          <img src="<%= currency.flag_image %>" alt="پرچم فعلی" width="40" height="28">
+          <label class="checkbox">
+            <input type="checkbox" name="remove_flag_image" value="1">
+            <span>حذف تصویر فعلی</span>
+          </label>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="buy_price">نرخ خرید (تومان) <span class="req">*</span></label>
+      <input type="text" inputmode="numeric" id="buy_price" name="buy_price" value="<%= values.buy_price %>" required data-number-input>
+      <% if (errors.buy_price) { %><p class="field__error"><%= errors.buy_price %></p><% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="sell_price">نرخ فروش (تومان) <span class="req">*</span></label>
+      <input type="text" inputmode="numeric" id="sell_price" name="sell_price" value="<%= values.sell_price %>" required data-number-input>
+      <% if (errors.sell_price) { %><p class="field__error"><%= errors.sell_price %></p><% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="transfer_price">نرخ حواله (تومان)</label>
+      <input type="text" inputmode="numeric" id="transfer_price" name="transfer_price" value="<%= values.transfer_price %>" data-number-input>
+      <% if (errors.transfer_price) { %><p class="field__error"><%= errors.transfer_price %></p><% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="base_amount">مبنای نرخ (تعداد واحد)</label>
+      <input type="text" inputmode="numeric" id="base_amount" name="base_amount" value="<%= values.base_amount || 1 %>">
+      <p class="field__hint">برای ارزهایی که نرخ آن‌ها به ازای ۱۰۰ یا ۱۰۰۰ واحد اعلام می‌شود.</p>
+    </div>
+
+    <div class="field field--block">
+      <label for="unit_label">واحد نمایش</label>
+      <input type="text" id="unit_label" name="unit_label" value="<%= values.unit_label || 'تومان' %>" maxlength="20">
+    </div>
+
+    <div class="field field--block">
+      <label for="display_order">ترتیب نمایش</label>
+      <input type="text" inputmode="numeric" id="display_order" name="display_order" value="<%= values.display_order || 0 %>">
+    </div>
+
+    <div class="field field--block field--full">
+      <label for="description">توضیحات</label>
+      <textarea id="description" name="description" rows="3" maxlength="1000"><%= values.description || '' %></textarea>
+    </div>
+
+    <div class="field field--block field--full">
+      <label class="checkbox">
+        <input type="checkbox" name="is_active" value="1" <%= values.is_active && values.is_active !== '0' ? 'checked' : '' %>>
+        <span>نمایش این ارز در سایت (منتشرشده)</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" name="record_history" value="1" <%= values.record_history && values.record_history !== '0' ? 'checked' : '' %>>
+        <span>ثبت خودکار نرخ‌های فعلی در تاریخچه</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit"><%= currency ? 'ذخیره تغییرات' : 'ثبت ارز' %></button>
+    <a class="btn btn--ghost" href="/admin/currencies">انصراف</a>
+  </div>
+</form>
+
+<%- include('../partials/foot') %>

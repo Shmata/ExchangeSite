@@ -1,0 +1,79 @@
+<%- include('../partials/head') %>
+
+<div class="split-layout">
+  <section class="panel">
+    <header class="panel__head"><h2>پرسش‌های ثبت‌شده</h2></header>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">ترتیب</th>
+            <th scope="col">پرسش</th>
+            <th scope="col">وضعیت</th>
+            <th scope="col">عملیات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% faqs.forEach((faq) => { %>
+            <tr>
+              <td data-label="ترتیب"><%= fmt.formatNumber(faq.display_order) %></td>
+              <td data-label="پرسش"><%= faq.question %></td>
+              <td data-label="وضعیت">
+                <span class="status <%= faq.is_active ? 'status--on' : 'status--off' %>"><%= faq.is_active ? 'منتشرشده' : 'پنهان' %></span>
+              </td>
+              <td data-label="عملیات">
+                <div class="row-actions">
+                  <a class="btn btn--ghost btn--xs" href="/admin/content/faqs/<%= faq.id %>/edit">ویرایش</a>
+                  <form method="post" action="/admin/content/faqs/<%= faq.id %>/delete" data-confirm="این پرسش حذف شود؟">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="btn btn--danger btn--xs" type="submit">حذف</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+          <% if (!faqs.length) { %><tr><td colspan="4" class="empty-cell">پرسشی ثبت نشده است.</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <header class="panel__head">
+      <h2><%= editing ? 'ویرایش پرسش' : 'افزودن پرسش' %></h2>
+      <% if (editing) { %><a class="btn btn--ghost btn--sm" href="/admin/content/faqs">پرسش جدید</a><% } %>
+    </header>
+
+    <form class="form-panel" method="post" action="<%= editing ? '/admin/content/faqs/' + editing.id : '/admin/content/faqs' %>" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="field field--block">
+        <label for="question">پرسش <span class="req">*</span></label>
+        <input type="text" id="question" name="question" value="<%= values.question %>" required maxlength="200">
+        <% if (errors.question) { %><p class="field__error"><%= errors.question %></p><% } %>
+      </div>
+
+      <div class="field field--block">
+        <label for="answer">پاسخ <span class="req">*</span></label>
+        <textarea id="answer" name="answer" rows="5" required maxlength="2000"><%= values.answer %></textarea>
+        <% if (errors.answer) { %><p class="field__error"><%= errors.answer %></p><% } %>
+      </div>
+
+      <div class="field field--block">
+        <label for="display_order">ترتیب نمایش</label>
+        <input type="text" inputmode="numeric" id="display_order" name="display_order" value="<%= values.display_order || 0 %>">
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="is_active" value="1" <%= values.is_active && values.is_active !== '0' ? 'checked' : '' %>>
+        <span>نمایش در سایت</span>
+      </label>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit"><%= editing ? 'ذخیره تغییرات' : 'ثبت پرسش' %></button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<%- include('../partials/foot') %>

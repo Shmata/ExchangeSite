@@ -1,0 +1,93 @@
+<%- include('../partials/head') %>
+
+<section class="panel">
+  <header class="panel__head">
+    <h2>تاریخچه نرخ <%= currency.name_fa %> <span class="code-chip"><%= currency.code %></span></h2>
+    <div class="row-actions">
+      <a class="btn btn--ghost btn--sm" href="/admin/currencies">بازگشت</a>
+      <a class="btn btn--primary btn--sm" href="/admin/history?kind=currency&parent=<%= currency.id %>">افزودن رکورد</a>
+    </div>
+  </header>
+
+  <form class="filter-bar" method="get" action="/admin/currencies/<%= currency.id %>/history">
+    <div class="field">
+      <label for="range">بازه</label>
+      <select id="range" name="range">
+        <% Object.entries(ranges).forEach(([key, value]) => { %>
+          <option value="<%= key %>" <%= range.range === key ? 'selected' : '' %>><%= value.label %></option>
+        <% }); %>
+        <option value="custom" <%= range.range === 'custom' ? 'selected' : '' %>>بازه دلخواه</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="type">نوع نرخ</label>
+      <select id="type" name="type">
+        <option value="">همه</option>
+        <option value="buy" <%= type === 'buy' ? 'selected' : '' %>>خرید</option>
+        <option value="sell" <%= type === 'sell' ? 'selected' : '' %>>فروش</option>
+        <option value="transfer" <%= type === 'transfer' ? 'selected' : '' %>>حواله</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="from">از تاریخ</label>
+      <input type="date" id="from" name="from" value="<%= query.from || '' %>">
+    </div>
+    <div class="field">
+      <label for="to">تا تاریخ</label>
+      <input type="date" id="to" name="to" value="<%= query.to || '' %>">
+    </div>
+    <button class="btn btn--outline btn--sm" type="submit">اعمال فیلتر</button>
+  </form>
+
+  <% const hasSeries = Object.values(series).some((points) => points.length > 0); %>
+  <% if (hasSeries) { %>
+    <div class="chart-canvas-wrap chart-canvas-wrap--admin">
+      <canvas id="price-chart" height="280" role="img" aria-label="نمودار تاریخچه نرخ"></canvas>
+    </div>
+    <script type="application/json" id="chart-config"><%- jsonScript({ series, labels: { buy: 'خرید', sell: 'فروش', transfer: 'حواله' }, unit: currency.unit_label }) %></script>
+  <% } else { %>
+    <div class="empty-state"><p>برای این بازه داده‌ای وجود ندارد.</p></div>
+  <% } %>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">تاریخ و ساعت</th>
+          <th scope="col">نوع</th>
+          <th scope="col">مبلغ</th>
+          <th scope="col">توضیح</th>
+          <th scope="col">ثبت‌کننده</th>
+          <th scope="col">عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% history.rows.forEach((record) => { %>
+          <tr>
+            <td data-label="تاریخ"><%= fmt.formatJalaliDateTime(record.recorded_at) %></td>
+            <td data-label="نوع"><span class="type-chip type-chip--<%= record.price_type %>"><%= record.price_type === 'buy' ? 'خرید' : (record.price_type === 'sell' ? 'فروش' : 'حواله') %></span></td>
+            <td data-label="مبلغ" class="num"><%= fmt.formatNumber(record.price) %></td>
+            <td data-label="توضیح"><%= record.note || '—' %></td>
+            <td data-label="ثبت‌کننده"><%= record.created_by_name || 'سیستم' %></td>
+            <td data-label="عملیات">
+              <div class="row-actions">
+                <a class="btn btn--ghost btn--xs" href="/admin/history/currency/<%= record.id %>/edit">ویرایش</a>
+                <form method="post" action="/admin/history/currency/<%= record.id %>/delete" data-confirm="این رکورد تاریخچه حذف شود؟">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="btn btn--danger btn--xs" type="submit">حذف</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+        <% if (!history.rows.length) { %>
+          <tr><td colspan="6" class="empty-cell">رکوردی یافت نشد.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../partials/pagination', { history, basePath: '/admin/currencies/' + currency.id + '/history' }) %>
+</section>
+
+<%- include('../partials/foot', { pageScripts: ['/vendor/chart.js/chart.umd.min.js', '/static/js/price-chart.js'] }) %>

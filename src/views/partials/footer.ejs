@@ -1,0 +1,61 @@
+</main>
+
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__col">
+      <div class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">م</span>
+        <span class="brand__text">
+          <strong><%= settings.site_title %></strong>
+          <small><%= settings.site_title_en %></small>
+        </span>
+      </div>
+      <p class="footer__text"><%= settings.site_tagline %></p>
+      <p class="footer__disclaimer"><%= settings.rates_disclaimer %></p>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__title">دسترسی سریع</h3>
+      <ul class="footer__links">
+        <li><a href="/currencies">جدول نرخ ارز</a></li>
+        <li><a href="/coins">قیمت سکه</a></li>
+        <li><a href="/calculator">ماشین حساب تبدیل ارز</a></li>
+        <li><a href="/guide">راهنمای خرید و فروش</a></li>
+        <li><a href="/faq">پرسش‌های متداول</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__title">تماس</h3>
+      <ul class="footer__links footer__links--plain">
+        <% if (settings.address) { %><li><%= settings.address %></li><% } %>
+        <% if (settings.phone_primary) { %><li>تلفن: <%= settings.phone_primary %></li><% } %>
+        <% if (settings.phone_secondary) { %><li>تلفن: <%= settings.phone_secondary %></li><% } %>
+        <% if (settings.email) { %><li>ایمیل: <%= settings.email %></li><% } %>
+      </ul>
+      <div class="footer__social">
+        <% if (settings.telegram_url) { %><a href="<%= settings.telegram_url %>" rel="noopener nofollow" target="_blank">تلگرام</a><% } %>
+        <% if (settings.instagram_url) { %><a href="<%= settings.instagram_url %>" rel="noopener nofollow" target="_blank">اینستاگرام</a><% } %>
+        <% if (settings.whatsapp_url) { %><a href="<%= settings.whatsapp_url %>" rel="noopener nofollow" target="_blank">واتس‌اپ</a><% } %>
+        <% if (settings.linkedin_url) { %><a href="<%= settings.linkedin_url %>" rel="noopener nofollow" target="_blank">لینکدین</a><% } %>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__title">ساعات کاری</h3>
+      <p class="footer__hours"><%= settings.working_hours %></p>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span><%= settings.footer_note %></span>
+      <a href="/admin" class="footer__admin">ورود مدیران</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/js/site.js" defer></script>
+<% (typeof pageScripts !== 'undefined' ? pageScripts : []).forEach((src) => { %><script src="<%= src %>" defer></script><% }); %>
+</body>
+</html>

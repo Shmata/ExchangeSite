@@ -1,0 +1,89 @@
+<%- include('../partials/head') %>
+
+<form class="panel form-panel" method="post"
+      action="<%= coin ? '/admin/coins/' + coin.id : '/admin/coins' %>"
+      enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <% if (Object.keys(errors).length) { %>
+    <div class="alert alert--error">لطفاً خطاهای مشخص‌شده در فرم را برطرف کنید.</div>
+  <% } %>
+
+  <div class="form-grid">
+    <div class="field field--block">
+      <label for="name_fa">نام سکه <span class="req">*</span></label>
+      <input type="text" id="name_fa" name="name_fa" value="<%= values.name_fa %>" required maxlength="80" placeholder="سکه بهار آزادی طرح جدید">
+      <% if (errors.name_fa) { %><p class="field__error"><%= errors.name_fa %></p><% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="name_en">نام انگلیسی</label>
+      <input type="text" id="name_en" name="name_en" value="<%= values.name_en || '' %>" dir="ltr" maxlength="80">
+    </div>
+
+    <div class="field field--block">
+      <label for="slug">نشانی اینترنتی (slug)</label>
+      <input type="text" id="slug" name="slug" value="<%= values.slug || '' %>" dir="ltr" maxlength="80">
+      <p class="field__hint">در صورت خالی بودن، به‌صورت خودکار ساخته می‌شود.</p>
+    </div>
+
+    <div class="field field--block">
+      <label for="image_file">تصویر سکه</label>
+      <input type="file" id="image_file" name="image_file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+      <% if (coin && coin.image_path) { %>
+        <div class="file-preview">
+          <img src="<%= coin.image_path %>" alt="تصویر فعلی" width="48" height="48">
+          <label class="checkbox">
+            <input type="checkbox" name="remove_image" value="1">
+            <span>حذف تصویر فعلی</span>
+          </label>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="buy_price">قیمت خرید (تومان) <span class="req">*</span></label>
+      <input type="text" inputmode="numeric" id="buy_price" name="buy_price" value="<%= values.buy_price %>" required data-number-input>
+      <% if (errors.buy_price) { %><p class="field__error"><%= errors.buy_price %></p><% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="sell_price">قیمت فروش (تومان) <span class="req">*</span></label>
+      <input type="text" inputmode="numeric" id="sell_price" name="sell_price" value="<%= values.sell_price %>" required data-number-input>
+      <% if (errors.sell_price) { %><p class="field__error"><%= errors.sell_price %></p><% } %>
+    </div>
+
+    <div class="field field--block">
+      <label for="unit_label">واحد نمایش</label>
+      <input type="text" id="unit_label" name="unit_label" value="<%= values.unit_label || 'تومان' %>" maxlength="20">
+    </div>
+
+    <div class="field field--block">
+      <label for="display_order">ترتیب نمایش</label>
+      <input type="text" inputmode="numeric" id="display_order" name="display_order" value="<%= values.display_order || 0 %>">
+    </div>
+
+    <div class="field field--block field--full">
+      <label for="description">توضیحات</label>
+      <textarea id="description" name="description" rows="3" maxlength="1000"><%= values.description || '' %></textarea>
+    </div>
+
+    <div class="field field--block field--full">
+      <label class="checkbox">
+        <input type="checkbox" name="is_active" value="1" <%= values.is_active && values.is_active !== '0' ? 'checked' : '' %>>
+        <span>نمایش این سکه در سایت (منتشرشده)</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" name="record_history" value="1" <%= values.record_history && values.record_history !== '0' ? 'checked' : '' %>>
+        <span>ثبت خودکار قیمت‌های فعلی در تاریخچه</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit"><%= coin ? 'ذخیره تغییرات' : 'ثبت سکه' %></button>
+    <a class="btn btn--ghost" href="/admin/coins">انصراف</a>
+  </div>
+</form>
+
+<%- include('../partials/foot') %>

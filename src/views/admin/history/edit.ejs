@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+
+<form class="panel form-panel form-panel--narrow" method="post" action="/admin/history/<%= kind %>/<%= record.id %>" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <p class="form-lead">
+    <%= kind === 'coin' ? 'سکه' : 'ارز' %>: <strong><%= parent ? parent.name_fa : '—' %></strong>
+  </p>
+
+  <div class="field field--block">
+    <label for="price_type">نوع نرخ <span class="req">*</span></label>
+    <select id="price_type" name="price_type" required>
+      <% priceTypes.forEach((priceType) => { %>
+        <option value="<%= priceType %>" <%= values.price_type === priceType ? 'selected' : '' %>><%= priceTypeLabels[priceType] %></option>
+      <% }); %>
+    </select>
+    <% if (errors.price_type) { %><p class="field__error"><%= errors.price_type %></p><% } %>
+  </div>
+
+  <div class="field field--block">
+    <label for="price">مبلغ (تومان) <span class="req">*</span></label>
+    <input type="text" inputmode="numeric" id="price" name="price" value="<%= values.price %>" required data-number-input>
+    <% if (errors.price) { %><p class="field__error"><%= errors.price %></p><% } %>
+  </div>
+
+  <div class="field field--block">
+    <label for="recorded_at">تاریخ و ساعت ثبت <span class="req">*</span></label>
+    <input type="datetime-local" id="recorded_at" name="recorded_at" value="<%= values.recorded_at %>" required>
+    <% if (errors.recorded_at) { %><p class="field__error"><%= errors.recorded_at %></p><% } %>
+  </div>
+
+  <div class="field field--block">
+    <label for="note">توضیح</label>
+    <input type="text" id="note" name="note" value="<%= values.note || '' %>" maxlength="200">
+  </div>
+
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit">ذخیره تغییرات</button>
+    <a class="btn btn--ghost" href="/admin/history?kind=<%= kind %>">انصراف</a>
+  </div>
+</form>
+
+<%- include('../partials/foot') %>

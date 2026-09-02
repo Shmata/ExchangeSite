@@ -1,0 +1,104 @@
+<%- include('../partials/head') %>
+
+<div class="split-layout">
+  <section class="panel">
+    <header class="panel__head"><h2>اطلاعیه‌های ثبت‌شده</h2></header>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">عنوان</th>
+            <th scope="col">نوع</th>
+            <th scope="col">بازه نمایش</th>
+            <th scope="col">وضعیت</th>
+            <th scope="col">عملیات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% announcements.forEach((item) => { %>
+            <tr>
+              <td data-label="عنوان"><%= item.title %></td>
+              <td data-label="نوع"><%= item.level === 'warning' ? 'هشدار' : (item.level === 'success' ? 'مثبت' : 'اطلاع‌رسانی') %></td>
+              <td data-label="بازه">
+                <%= item.starts_at ? fmt.formatJalaliDateTime(item.starts_at) : 'بدون محدودیت' %>
+                –
+                <%= item.ends_at ? fmt.formatJalaliDateTime(item.ends_at) : 'بدون محدودیت' %>
+              </td>
+              <td data-label="وضعیت">
+                <span class="status <%= item.is_active ? 'status--on' : 'status--off' %>"><%= item.is_active ? 'فعال' : 'غیرفعال' %></span>
+              </td>
+              <td data-label="عملیات">
+                <div class="row-actions">
+                  <a class="btn btn--ghost btn--xs" href="/admin/content/announcements/<%= item.id %>/edit">ویرایش</a>
+                  <form method="post" action="/admin/content/announcements/<%= item.id %>/delete" data-confirm="این اطلاعیه حذف شود؟">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="btn btn--danger btn--xs" type="submit">حذف</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+          <% if (!announcements.length) { %><tr><td colspan="5" class="empty-cell">اطلاعیه‌ای ثبت نشده است.</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <header class="panel__head">
+      <h2><%= editing ? 'ویرایش اطلاعیه' : 'افزودن اطلاعیه' %></h2>
+      <% if (editing) { %><a class="btn btn--ghost btn--sm" href="/admin/content/announcements">اطلاعیه جدید</a><% } %>
+    </header>
+
+    <form class="form-panel" method="post"
+          action="<%= editing ? '/admin/content/announcements/' + editing.id : '/admin/content/announcements' %>" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="field field--block">
+        <label for="title">عنوان <span class="req">*</span></label>
+        <input type="text" id="title" name="title" value="<%= values.title %>" required maxlength="160">
+        <% if (errors.title) { %><p class="field__error"><%= errors.title %></p><% } %>
+      </div>
+
+      <div class="field field--block">
+        <label for="body">متن اطلاعیه</label>
+        <textarea id="body" name="body" rows="4" maxlength="2000"><%= values.body %></textarea>
+      </div>
+
+      <div class="field field--block">
+        <label for="level">نوع</label>
+        <select id="level" name="level">
+          <option value="info" <%= values.level === 'info' ? 'selected' : '' %>>اطلاع‌رسانی</option>
+          <option value="success" <%= values.level === 'success' ? 'selected' : '' %>>مثبت</option>
+          <option value="warning" <%= values.level === 'warning' ? 'selected' : '' %>>هشدار</option>
+        </select>
+      </div>
+
+      <div class="field field--block">
+        <label for="starts_at">شروع نمایش</label>
+        <input type="datetime-local" id="starts_at" name="starts_at" value="<%= values.starts_at %>">
+      </div>
+
+      <div class="field field--block">
+        <label for="ends_at">پایان نمایش</label>
+        <input type="datetime-local" id="ends_at" name="ends_at" value="<%= values.ends_at %>">
+      </div>
+
+      <div class="field field--block">
+        <label for="display_order">ترتیب نمایش</label>
+        <input type="text" inputmode="numeric" id="display_order" name="display_order" value="<%= values.display_order || 0 %>">
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="is_active" value="1" <%= values.is_active && values.is_active !== '0' ? 'checked' : '' %>>
+        <span>فعال باشد</span>
+      </label>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit"><%= editing ? 'ذخیره تغییرات' : 'ثبت اطلاعیه' %></button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<%- include('../partials/foot') %>

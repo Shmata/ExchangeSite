@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title || settings.site_title %></title>
+  <meta name="description" content="<%= metaDescription || settings.site_tagline %>">
+  <meta name="theme-color" content="#0d2542">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/fonts.css">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+<%- include('./icons') %>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+<header class="site-header" data-header>
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="topbar__item">
+        <svg class="icon" aria-hidden="true"><use href="#clock"></use></svg>
+        نرخ‌ها به‌صورت دستی توسط کارشناسان صرافی بروزرسانی می‌شود
+      </span>
+      <span class="topbar__contact">
+        <% if (settings.phone_primary) { %>
+          <svg class="icon" aria-hidden="true"><use href="#phone"></use></svg>
+          <span><%= settings.phone_primary %></span>
+        <% } %>
+      </span>
+    </div>
+  </div>
+
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">م</span>
+      <span class="brand__text">
+        <strong><%= settings.site_title %></strong>
+        <small><%= settings.site_title_en %></small>
+      </span>
+    </a>
+
+    <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">نمایش منو</span>
+      <span class="nav__bars" aria-hidden="true"></span>
+    </button>
+
+    <nav id="primary-nav" class="nav__menu" data-nav aria-label="منوی اصلی">
+      <a href="/" class="<%= currentPath === '/' ? 'is-active' : '' %>">خانه</a>
+      <a href="/currencies" class="<%= currentPath.startsWith('/currencies') ? 'is-active' : '' %>">نرخ ارز</a>
+      <a href="/coins" class="<%= currentPath.startsWith('/coins') ? 'is-active' : '' %>">نرخ سکه</a>
+      <a href="/calculator" class="<%= currentPath === '/calculator' ? 'is-active' : '' %>">ماشین حساب</a>
+      <a href="/guide" class="<%= currentPath === '/guide' ? 'is-active' : '' %>">راهنما</a>
+      <a href="/faq" class="<%= currentPath === '/faq' ? 'is-active' : '' %>">سوالات متداول</a>
+      <a href="/contact" class="btn btn--sm btn--primary">تماس با ما</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
