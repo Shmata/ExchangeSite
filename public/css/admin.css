@@ -2,7 +2,8 @@
    Mirdamad Exchange — admin panel styles (RTL)
    ========================================================================== */
 
-@import url('/static/css/site.css');
+/* Relative so it also resolves when the app is mounted under a sub-path. */
+@import url('site.css');
 
 body.admin { background: #eef2f7; }
 

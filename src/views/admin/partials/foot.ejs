@@ -13,7 +13,7 @@
   </div>
 </div>
 
-<script src="<%= mountPath %>/static/js/admin.js" defer></script>
+<script src="<%= mountPath %>/js/admin.js" defer></script>
 <% (typeof pageScripts !== 'undefined' ? pageScripts : []).forEach((src) => { %><script src="<%= mountPath + src %>" defer></script><% }); %>
 </body>
 </html>

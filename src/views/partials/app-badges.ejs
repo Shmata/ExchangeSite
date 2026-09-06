@@ -1,0 +1,19 @@
+<%
+  const badgeVariant = typeof variant !== 'undefined' && variant ? variant : 'default';
+%>
+<div class="app-badges app-badges--<%= badgeVariant %>">
+  <button type="button" class="app-badge" data-app-modal-open aria-haspopup="dialog">
+    <svg class="app-badge__icon" aria-hidden="true"><use href="#apple"></use></svg>
+    <span class="app-badge__text">
+      <small>دریافت از</small>
+      <strong dir="ltr">App Store</strong>
+    </span>
+  </button>
+  <button type="button" class="app-badge" data-app-modal-open aria-haspopup="dialog">
+    <svg class="app-badge__icon" aria-hidden="true"><use href="#google-play"></use></svg>
+    <span class="app-badge__text">
+      <small>دریافت از</small>
+      <strong dir="ltr">Google Play</strong>
+    </span>
+  </button>
+</div>

@@ -76,3 +76,64 @@
   if (filterSelect) filterSelect.addEventListener('change', apply);
   if (sortSelect) sortSelect.addEventListener('change', apply);
 })();
+
+/* App store badges: shared informational modal. */
+(function () {
+  'use strict';
+
+  const modal = document.querySelector('[data-app-modal]');
+  const openers = document.querySelectorAll('[data-app-modal-open]');
+  if (!modal || !openers.length) return;
+
+  const dialog = modal.querySelector('[data-app-modal-dialog]');
+  const FOCUSABLE = 'a[href], button:not([disabled]):not([tabindex="-1"])';
+  let lastFocused = null;
+
+  function focusable() {
+    return Array.prototype.slice.call(dialog.querySelectorAll(FOCUSABLE));
+  }
+
+  function onKeydown(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = focusable();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function open(trigger) {
+    lastFocused = trigger || document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('is-modal-open');
+    document.addEventListener('keydown', onKeydown);
+    dialog.focus();
+  }
+
+  function close() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('is-modal-open');
+    document.removeEventListener('keydown', onKeydown);
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  openers.forEach(function (button) {
+    button.addEventListener('click', function () { open(button); });
+  });
+
+  modal.querySelectorAll('[data-app-modal-close]').forEach(function (element) {
+    element.addEventListener('click', close);
+  });
+})();

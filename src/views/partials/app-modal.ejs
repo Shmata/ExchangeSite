@@ -1,0 +1,28 @@
+<%
+  const appContactEmail = (settings && settings.email) ? settings.email : 'info@example.com';
+%>
+<div class="app-modal" data-app-modal hidden>
+  <button class="app-modal__backdrop" type="button" tabindex="-1" aria-hidden="true" data-app-modal-close></button>
+  <div class="app-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="app-modal-title" tabindex="-1" data-app-modal-dialog>
+    <button class="app-modal__close" type="button" data-app-modal-close>
+      <span class="sr-only">بستن</span>
+      <span aria-hidden="true">×</span>
+    </button>
+    <span class="app-modal__mark" aria-hidden="true">
+      <svg class="icon icon--lg"><use href="#mail"></use></svg>
+    </span>
+    <h2 class="app-modal__title" id="app-modal-title">اپلیکیشن موبایل صرافی</h2>
+    <p class="app-modal__text">
+      جهت خرید محصول صرافی، شامل سایت و اپلیکیشن‌های iOS و Android، لطفاً با ایمیل زیر در ارتباط باشید.
+    </p>
+    <p class="app-modal__text">
+      هزینه محصول بسته به قابلیت‌هایی مانند بروزرسانی خودکار قیمت‌ها و اضافه‌کردن امکانات به اپلیکیشن متفاوت است و از ۱۵۰۰ دلار شروع می‌شود.
+    </p>
+    <!-- <a class="app-modal__email" href="mailto:<%= appContactEmail %>" dir="ltr"><%= appContactEmail %></a> -->
+     <a class="app-modal__email" href="mailto:hello@flexif.ai" dir="ltr">hello@flexif.ai</a>
+    <div class="app-modal__actions">
+      <a class="btn btn--primary" href="mailto:hello@flexif.ai">ارسال ایمیل</a>
+      <button class="btn btn--ghost" type="button" data-app-modal-close>بستن</button>
+    </div>
+  </div>
+</div>

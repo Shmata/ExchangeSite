@@ -6,7 +6,9 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..',
 
 // Load .env from the project root so the app also works when the process
 // is started from another directory (Passenger / cPanel, cron jobs, ...).
-dotenv.config({ path: path.join(rootDir, '.env') });
+// Note: variables already present in the environment (e.g. the cPanel
+// "Environment variables" panel) win over the file and are not overwritten.
+dotenv.config({ path: path.join(rootDir, '.env'), quiet: true });
 
 const num = (value, fallback) => {
   const parsed = Number.parseInt(value ?? '', 10);
@@ -29,6 +31,16 @@ const normalizeBasePath = (value) => {
 const nodeEnv = process.env.NODE_ENV || 'production';
 const isProduction = nodeEnv === 'production';
 
+// Passenger (cPanel "Setup Node.js App") exports the mount point and always
+// sits behind a proxy, so a sub-folder deployment needs no manual settings.
+const isPassenger = Boolean(process.env.IN_PASSENGER || process.env.PASSENGER_BASE_URI || process.env.PASSENGER_APP_ENV);
+
+const appUrl = (process.env.APP_URL || '').replace(/\/+$/, '');
+const basePath = normalizeBasePath(process.env.BASE_PATH || process.env.PASSENGER_BASE_URI);
+// APP_URL is often written with the sub-path already included, so appending
+// basePath blindly would produce https://host/exchange/exchange.
+const publicUrl = !appUrl || appUrl.toLowerCase().endsWith(basePath.toLowerCase()) ? appUrl : appUrl + basePath;
+
 export const config = {
   rootDir,
   nodeEnv,
@@ -40,11 +52,13 @@ export const config = {
   host: process.env.HOST || '0.0.0.0',
   // Public base URL (e.g. https://exchange.example.com) used to print
   // absolute links (admin login) instead of assuming localhost.
-  appUrl: (process.env.APP_URL || '').replace(/\/+$/, ''),
+  appUrl,
   // Set when the app is deployed under a sub-path (e.g. https://host/Exchange)
-  // instead of the domain/subdomain root. Leave unset when at the root.
-  basePath: normalizeBasePath(process.env.BASE_PATH),
-  trustProxy: bool(process.env.TRUST_PROXY, false),
+  // instead of the domain/subdomain root. Auto-detected under Passenger.
+  basePath,
+  // appUrl + basePath, deduplicated; empty when APP_URL is not configured.
+  publicUrl,
+  trustProxy: bool(process.env.TRUST_PROXY, isPassenger),
   databaseFile: resolve(process.env.DATABASE_FILE, './data/mirdamad.sqlite'),
   uploadDir: resolve(process.env.UPLOAD_DIR, './public/uploads'),
   uploadMaxBytes: num(process.env.UPLOAD_MAX_BYTES, 1024 * 1024),

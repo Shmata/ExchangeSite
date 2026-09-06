@@ -180,6 +180,12 @@
       <a class="btn btn--outline-light" href="<%= mountPath %>/guide">راهنمای خرید و فروش</a>
     </div>
   </div>
+  <div class="container cta__apps">
+    <span class="cta__apps-label">دریافت اپلیکیشن موبایل صرافی میرداماد</span>
+    <%- include('../partials/app-badges', { variant: 'light' }) %>
+  </div>
 </section>
 
-<%- include('../partials/footer', { pageScripts: ['/static/js/calculator.js'] }) %>
+<%- include('../partials/app-modal') %>
+
+<%- include('../partials/footer', { pageScripts: ['/js/calculator.js'] }) %>

@@ -17,7 +17,7 @@
 | Auth | express-session + connect-sqlite3 + bcrypt (۱۲ round) |
 | Validation | Zod (server-side) |
 | Charts | Chart.js 4 (bar chart) |
-| Font | Vazirmatn (self-hosted از `node_modules`) |
+| Font | Vazirmatn (self-hosted در `public/fonts/`) |
 
 بدون هیچ CDN خارجی؛ همه دارایی‌ها به‌صورت محلی سرو می‌شوند (سازگار با CSP سخت‌گیرانه).
 
@@ -67,8 +67,8 @@ node src/db/seed.js --purge   # فقط حذف داده نمونه (پیش از �
 | `NODE_ENV` | `production` | اگر تنظیم نشود پیش‌فرض production است (fail-safe)؛ برای توسعه محلی حتماً `development` را در `.env` بگذارید |
 | `PORT` / `HOST` | `3000` / `0.0.0.0` | آدرس سرور (Passenger معمولاً خودش مدیریت می‌کند) |
 | `APP_URL` | — | آدرس عمومی سایت (بدون `/` انتهایی)؛ فقط برای نمایش لینک صحیح ورود در `create-admin` |
-| `BASE_PATH` | — | فقط اگر سایت زیر یک زیرپوشه اجرا می‌شود (نه ریشه دامنه/زیردامنه)، مثلاً `/Exchange` |
-| `TRUST_PROXY` | `0` | اگر پشت nginx/traefik/Passenger هستید `1` کنید |
+| `BASE_PATH` | خودکار | فقط اگر سایت زیر یک زیرپوشه اجرا می‌شود؛ زیر Passenger/cPanel از `PASSENGER_BASE_URI` خوانده می‌شود |
+| `TRUST_PROXY` | `0` (زیر Passenger: `1`) | اگر پشت nginx/traefik هستید `1` کنید |
 | `DATABASE_FILE` | `./data/mirdamad.sqlite` | مسیر پایگاه داده |
 | `SESSION_SECRET` | — | **در production اجباری**؛ رشته تصادفی بلند |
 | `SESSION_NAME` | `mirdamad.sid` | نام کوکی نشست |
@@ -244,25 +244,32 @@ Node ≥ ۲۰ ارائه کند. اگر این گزینه در cPanel وجود �
 
    **نکته مهم:** اگر Application URL را یک **زیرپوشه** انتخاب کردید (نه دامنه/زیردامنه کامل)، حتماً
    `BASE_PATH` را در مرحله بعد برابر همان زیرپوشه تنظیم کنید (مثلاً `BASE_PATH=/Exchange`)؛ در غیر این
-   صورت لینک‌های داخلی، فایل‌های CSS/JS/تصویر (`/static/...`) و ریدایرکت‌های ورود به آدرس ریشه دامنه
-   اشاره می‌کنند نه به زیرپوشه، و صفحه سفید/۴۰۴ یا استایل نیامده مشاهده می‌کنید.
+   صورت لینک‌های داخلی، فایل‌های CSS/JS/فونت/تصویر (`/css/...`، `/js/...`، `/fonts/...`) و ریدایرکت‌های
+   ورود به آدرس ریشه دامنه اشاره می‌کنند نه به زیرپوشه، و صفحه سفید/۴۰۴ یا استایل نیامده مشاهده می‌کنید.
+
+   همه دارایی‌های ثابت داخل پوشه `public/` قرار دارند و آدرس هر فایل دقیقاً برابر مسیر آن روی دیسک است
+   (`public/css/site.css` → `/css/site.css`). فونت‌های Vazirmatn و باندل Chart.js با اسکریپت
+   `npm run vendor` از `node_modules` داخل `public/` کپی می‌شوند؛ این کار به‌صورت خودکار پس از
+   `npm install` و در `npm run deploy` هم انجام می‌شود. اگر این فایل‌ها در `public/` نباشند، فونت‌ها و
+   نمودارها روی سرور بارگذاری نمی‌شوند.
 
 ۳. **متغیرهای محیطی** — یا از بخش *Environment variables* همان صفحه، یا با آپلود فایل `.env`
    در ریشه اپلیکیشن (سپس `chmod 600 .env`):
 
    ```ini
    NODE_ENV=production
-   APP_URL=https://your-domain.example.com/Exchange
-   BASE_PATH=/Exchange
-   TRUST_PROXY=1
+   APP_URL=https://your-domain.example.com
    COOKIE_SECURE=1
    SESSION_SECRET=<رشته تصادفی بلند>
    DATABASE_FILE=/home/USER/mirdamad-data/mirdamad.sqlite
-   UPLOAD_DIR=/home/USER/apps/mirdamad/public/uploads
+   ADMIN_USERNAME=admin
+   ADMIN_PASSWORD='<رمز حداقل ۱۰ کاراکتری؛ پس از استقرار حذف شود>'
    ```
 
-   `PORT` را تنظیم نکنید؛ Passenger خودش پورت را مدیریت می‌کند. اگر Application URL دامنه/زیردامنه
-   کامل است (بدون زیرپوشه)، `APP_URL` را بدون `/Exchange` بگذارید و `BASE_PATH` را کلاً حذف کنید.
+   `BASE_PATH` و `TRUST_PROXY` لازم نیستند؛ Passenger مسیر نصب را خودش اعلام می‌کند. `APP_URL` را **بدون**
+   زیرپوشه بنویسید (در غیر این صورت آدرس ورود مانند `/Exchange/Exchange/admin` چاپ می‌شود).
+   `PORT` را تنظیم نکنید؛ Passenger خودش پورت را مدیریت می‌کند. مقدارهایی که در پنل
+   *Environment variables* تعریف شوند بر `.env` اولویت دارند؛ یک کلید را در هر دو جا تعریف نکنید.
 
 ۴. **نصب وابستگی‌ها** — دکمه *Run NPM Install* در همان صفحه، یا در ترمینال با فعال‌سازی
    محیط مجازی (دستور `source /home/USER/nodevenv/.../bin/activate` که cPanel نمایش می‌دهد):
@@ -274,21 +281,22 @@ Node ≥ ۲۰ ارائه کند. اگر این گزینه در cPanel وجود �
    npm rebuild better-sqlite3 --build-from-source
    ```
 
-۵. **آماده‌سازی پایگاه داده** (در همان محیط مجازی):
+۵. **آماده‌سازی پایگاه داده** — یک دستور کافی است (یا در cPanel: *Run JS script* → `deploy`):
 
    ```bash
-   mkdir -p /home/USER/mirdamad-data
-   npm run migrate          # ساخت جدول‌ها
-   npm run create-admin     # ساخت حساب مدیر
-   # npm run seed           # فقط اگر داده نمونه می‌خواهید
+   npm run deploy      # ساخت پوشه‌ها + migrate + ساخت مدیر از ADMIN_* + restart
+   # npm run seed      # فقط اگر داده نمونه می‌خواهید
    ```
 
-۶. **دسترسی‌ها و راه‌اندازی مجدد**:
+   پس از موفقیت، `ADMIN_PASSWORD` را از `.env` حذف کنید. برای تغییر رمز بعداً:
+   `npm run create-admin -- --username admin`.
+
+۶. **دسترسی‌ها**:
 
    ```bash
    chmod 700 /home/USER/mirdamad-data
    chmod 755 ~/apps/mirdamad/public/uploads
-   mkdir -p ~/apps/mirdamad/tmp && touch ~/apps/mirdamad/tmp/restart.txt   # ری‌استارت اپ
+   chmod 600 ~/apps/mirdamad/.env
    ```
 
 ۷. **SSL** را با AutoSSL فعال کنید و ریدایرکت HTTPS را در *Domains → Force HTTPS Redirect* روشن کنید
@@ -297,8 +305,7 @@ Node ≥ ۲۰ ارائه کند. اگر این گزینه در cPanel وجود �
 **بکاپ:** فقط دو مسیر مهم است — فایل `mirdamad.sqlite` (و `sessions.sqlite` کنار آن) و پوشه
 `public/uploads/`. کپی ساده فایل کافی است.
 
-**بروزرسانی نسخه:** فایل‌ها را جایگزین کنید، `npm ci --omit=dev` و `npm run migrate` را اجرا کنید،
-سپس `touch tmp/restart.txt`.
+**بروزرسانی نسخه:** فایل‌ها را جایگزین کنید، سپس `npm ci --omit=dev` و `npm run deploy` را اجرا کنید.
 
 ---
 

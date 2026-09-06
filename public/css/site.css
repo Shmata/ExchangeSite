@@ -91,8 +91,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }
 .btn--primary { background: linear-gradient(135deg, var(--brand-700), var(--brand-600)); color: #fff; box-shadow: 0 8px 20px rgba(28, 91, 149, 0.25); }
-.btn--primary:hover { color: #fff; box-shadow: 0 12px 26px rgba(28, 91, 149, 0.32); }
-.btn--outline { background: transparent; border-color: var(--brand-600); color: var(--brand-700); }
+.btn--primary:hover { color: #fff; box-shadow: 0 12px 26px rgba(28, 91, 149, 0.32);  }
+.btn--outline { background: transparent; border-color: var(--brand-600); color: var(--brand-050); }
 .btn--outline:hover { background: var(--brand-050); }
 .btn--outline-light { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.55); color: #fff; }
 .btn--outline-light:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
@@ -133,6 +133,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 0.5rem 0.85rem; border-radius: 999px; color: var(--text); font-weight: 500; font-size: 0.93rem;
 }
 .nav__menu > a:hover { background: var(--brand-050); color: var(--brand-800); }
+.nav__menu > a.btn--primary:hover {background: linear-gradient(135deg, var(--brand-900), var(--brand-600));}
 .nav__menu > a.is-active { color: var(--brand-700); background: var(--brand-050); font-weight: 600; }
 .nav__menu > a.btn { color: #fff; }
 .nav__toggle {
@@ -400,12 +401,76 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .contact-list li { display: grid; gap: 0.15rem; }
 .contact-list__label { color: var(--muted); font-size: 0.8rem; }
 .contact-card--notices .announcement { box-shadow: none; border: 1px solid var(--border); margin-bottom: 0.7rem; }
+.contact-card--app { display: flex; flex-direction: column; }
+.contact-card--app p { margin: 0 0 1.2rem; color: var(--muted); font-size: 0.9rem; }
+.contact-card--app .app-badges { margin-top: auto; }
 
 .cta { background: linear-gradient(135deg, var(--brand-800), var(--brand-600)); color: #fff; padding: 2.6rem 0; }
 .cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
 .cta h2 { margin-bottom: 0.3rem; }
 .cta p { color: #cfe0f1; margin: 0; }
 .cta__actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.cta__apps {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem 1.2rem;
+  margin-top: 1.7rem; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.cta__apps-label { color: #cfe0f1; font-size: 0.92rem; font-weight: 600; }
+
+/* --- App store badges ----------------------------------------------------- */
+.app-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.app-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem; text-align: start; min-width: 170px;
+  padding: 0.45rem 1.1rem; border-radius: 999px; cursor: pointer;
+  background: var(--brand-900); border: 1px solid var(--brand-900); color: #fff;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.app-badge:hover { transform: translateY(-1px); background: var(--brand-700); border-color: var(--brand-700); box-shadow: 0 10px 22px rgba(11, 37, 69, 0.28); }
+.app-badge:active { transform: translateY(0); box-shadow: none; }
+.app-badge:focus-visible { outline: 3px solid var(--brand-300); outline-offset: 2px; border-radius: 999px; }
+.app-badge__icon { width: 1.65rem; height: 1.65rem; flex: none; fill: currentColor; }
+.app-badge__text { display: flex; flex-direction: column; line-height: 1.4; }
+.app-badge__text small { font-size: 0.7rem; opacity: 0.78; }
+.app-badge__text strong { font-size: 0.95rem; }
+.app-badges--light .app-badge { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.5); }
+.app-badges--light .app-badge:hover { background: rgba(255, 255, 255, 0.2); border-color: #fff; box-shadow: 0 10px 22px rgba(4, 20, 40, 0.25); }
+.app-badges--light .app-badge:focus-visible { outline-color: #fff; }
+
+/* --- App modal ------------------------------------------------------------ */
+.app-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1rem; }
+.app-modal[hidden] { display: none; }
+.app-modal__backdrop {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer;
+  background: rgba(11, 37, 69, 0.62); animation: app-modal-fade 0.2s ease;
+}
+.app-modal__dialog {
+  position: relative; width: min(100%, 520px); max-height: calc(100dvh - 2rem); overflow-y: auto;
+  background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  padding: 2rem 1.6rem 1.6rem; text-align: center; animation: app-modal-in 0.25s ease;
+}
+.app-modal__close {
+  position: absolute; inset-inline-end: 0.9rem; top: 0.9rem; width: 34px; height: 34px;
+  display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface-alt); color: var(--muted); font-size: 1.35rem; line-height: 1; cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.app-modal__close:hover { background: var(--brand-050); color: var(--brand-700); }
+.app-modal__mark {
+  display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 0.9rem;
+  border-radius: 18px; background: var(--brand-050); color: var(--brand-600);
+}
+.app-modal__title { font-size: 1.15rem; }
+.app-modal__text { color: var(--muted); font-size: 0.93rem; margin-bottom: 0.8rem; }
+.app-modal__email {
+  display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;
+  padding: 0.5rem 1.1rem; border-radius: 999px; background: var(--brand-050);
+  color: var(--brand-700); font-weight: 700; border: 1px dashed var(--brand-300);
+  transition: background var(--transition), color var(--transition);
+}
+.app-modal__email:hover { background: var(--brand-600); border-color: var(--brand-600); color: #fff; }
+.app-modal__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
+body.is-modal-open { overflow: hidden; }
+@keyframes app-modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes app-modal-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 .error-page { text-align: center; }
 .error-page__code { font-size: 4rem; font-weight: 700; color: var(--brand-600); margin: 0; }
@@ -474,6 +539,10 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   .footer__grid { grid-template-columns: 1fr; }
   .cta__inner { flex-direction: column; align-items: flex-start; }
   .section { padding: 2.4rem 0; }
+  .app-badges { width: 100%; }
+  .app-badge { flex: 1 1 100%; justify-content: center; }
+  .app-modal__dialog { padding: 1.8rem 1.1rem 1.3rem; }
+  .app-modal__actions .btn { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

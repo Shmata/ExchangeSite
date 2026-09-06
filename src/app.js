@@ -78,19 +78,15 @@ export function createApp({ migrate = true } = {}) {
     next();
   });
 
-  router.use('/static', express.static(path.join(config.rootDir, 'public'), { maxAge: config.isProduction ? '7d' : 0 }));
-  router.use('/uploads', express.static(config.uploadDir, { maxAge: config.isProduction ? '7d' : 0, index: false }));
-  router.use(
-    '/vendor/chart.js',
-    express.static(path.join(config.rootDir, 'node_modules', 'chart.js', 'dist'), { maxAge: '30d', index: false }),
-  );
-  router.use(
-    '/vendor/fonts',
-    express.static(path.join(config.rootDir, 'node_modules', 'vazirmatn', 'fonts', 'webfonts'), {
-      maxAge: '30d',
-      index: false,
-    }),
-  );
+  // Assets keep the exact paths they have on disk inside `public/`
+  // (/css, /js, /img, /fonts, /vendor, /uploads). A Passenger/cPanel host that
+  // serves `<app root>/public` itself then resolves the same URLs as Express,
+  // instead of 404ing on a prefix that exists only inside the Node app.
+  const staticOptions = { maxAge: config.isProduction ? '7d' : 0, index: false, redirect: false };
+  router.use(express.static(path.join(config.rootDir, 'public'), staticOptions));
+  // Legacy prefix, kept so pages cached from an earlier deploy still resolve.
+  router.use('/static', express.static(path.join(config.rootDir, 'public'), staticOptions));
+  router.use('/uploads', express.static(config.uploadDir, staticOptions));
 
   router.use(
     session({
