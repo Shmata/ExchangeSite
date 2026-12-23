@@ -1,6 +1,9 @@
 # صرافی | Exchange
 وب‌سایت اطلاع‌رسانی نرخ ارز و سکه به همراه پنل مدیریت امن — کاملاً فارسی و راست‌چین (RTL).
 
+<img width="1912" height="4320" alt="screencapture-flexiai-ca-exchange-2026-12-22-19_33_47" src="https://github.com/user-attachments/assets/6516bc39-9fc7-4533-a216-944a41e9edb1" />
+
+
 > **توجه حقوقی:** این برنامه فقط نرخ‌های *اعلامی* صرافی را نمایش می‌دهد. هیچ تراکنش مالی، پرداخت آنلاین،
 > احراز هویت مشتری یا انتقال وجهی در آن پیاده‌سازی نشده است و نرخ‌ها لحظه‌ای/رسمی نیستند.
 
@@ -35,6 +38,8 @@ npm start                        # http://127.0.0.1:3000
 برای توسعه: `npm run dev` (با `--watch`).
 
 ### ساخت حساب مدیر
+<img width="782" height="956" alt="Screenshot 2026-12-22 182928" src="https://github.com/user-attachments/assets/79a0d69d-bccd-44e6-a0d9-6fdfa6e2ef9e" />
+
 
 ```powershell
 # رمز به‌صورت تعاملی پرسیده می‌شود (توصیه‌شده)
